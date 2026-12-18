@@ -1,0 +1,209 @@
+/* ===== Lern-Wiese – Design „Sonnige Wiese“ ===== */
+@font-face { font-family: Andika; font-weight: 700; src: url(../fonts/andika.woff2) format('woff2'); font-display: block; }
+
+:root {
+  --creme: #FFF8E1; --sonne: #FFD54F; --sonne-dunkel: #F9A825; --wiese: #8BC34A;
+  --braun: #5D4037; --text: #3E2723;
+  --deutsch: #FFCDD2; --deutsch-rand: #E57373; --deutsch-text: #8e1b1b;
+  --mathe: #C8E6C9; --mathe-rand: #66BB6A; --mathe-text: #1b5e20;
+  --rund: 18px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+*, *::before, *::after { font-family: Andika, "Century Gothic", sans-serif; font-weight: 700; font-feature-settings: 'cv39' 1; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--creme); color: var(--text); font-size: 20px; text-align: center;
+  min-height: 100dvh; display: flex; flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* Kopfzeile */
+#kopf {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 10px; background: var(--creme);
+}
+#titel { flex: 1; font-size: 22px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rund {
+  width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--sonne-dunkel);
+  background: #fff; font-size: 28px; line-height: 1; display: grid; place-items: center; flex: none;
+}
+.rund.klein { width: 44px; height: 44px; font-size: 22px; border-color: #e0d6b8; color: #9e8f6a; touch-action: none; user-select: none; }
+.rund.klein.drueckt { animation: fuellen 1s linear forwards; }
+@keyframes fuellen { to { background: var(--sonne); color: var(--text); } }
+.sterne-pille {
+  margin-left: auto; background: var(--sonne); border: 3px solid var(--sonne-dunkel); border-radius: 30px;
+  padding: 6px 14px; font-size: 20px; white-space: nowrap;
+}
+.sterne-pille.hopp { animation: hopp .5s; }
+@keyframes hopp { 40% { transform: scale(1.25); } }
+
+main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 8px 14px 40px; }
+.wiese { height: 34px; background: var(--wiese); border-radius: 30px 30px 0 0; margin-top: auto; }
+main.im-spiel ~ .wiese { height: 14px; }
+
+/* Begrüßung */
+.begruessung h1 { margin: 6px 0 2px; font-size: 30px; }
+.begruessung p { margin: 0 0 18px; color: var(--braun); }
+.summi { width: 96px; height: 96px; display: block; margin: 0 auto; transition: transform .2s; }
+.summi.gross { width: 120px; height: 120px; }
+.summi.freut { animation: summi-freut .9s; }
+.summi.denkt { animation: summi-denkt .9s; }
+@keyframes summi-freut { 25% { transform: translateY(-18px) rotate(-8deg); } 50% { transform: translateY(0); } 75% { transform: translateY(-10px) rotate(8deg); } }
+@keyframes summi-denkt { 30%, 70% { transform: rotate(-12deg); } }
+
+/* Kacheln */
+.kacheln { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .kacheln { grid-template-columns: 1fr 1fr; } }
+.kachel {
+  display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 14px 18px;
+  border-radius: var(--rund); border: 4px solid; font-size: 26px; text-align: left;
+  transition: transform .1s;
+}
+.kachel:active { transform: scale(.97); }
+.kachel img { width: 56px; height: 56px; flex: none; }
+.kachel-text { display: flex; flex-direction: column; }
+.kachel small { font-size: 16px; opacity: .85; }
+.kachel.deutsch { background: var(--deutsch); border-color: var(--deutsch-rand); color: var(--deutsch-text); }
+.kachel.mathe { background: var(--mathe); border-color: var(--mathe-rand); color: var(--mathe-text); }
+.kachel.gesperrt { filter: grayscale(.7); opacity: .7; }
+
+/* Reihen-Auswahl */
+.reihen { background: #fff; border: 3px dashed var(--sonne-dunkel); border-radius: var(--rund); padding: 10px 12px 14px; margin-bottom: 16px; }
+.reihen p { margin: 0 0 8px; }
+.reihe-knoepfe { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.haken {
+  min-width: 96px; min-height: 56px; border-radius: 30px; border: 4px solid #cfc6a8; background: #f4f0e2; font-size: 24px; padding: 0 16px;
+}
+.haken[aria-pressed=true] { background: var(--sonne); border-color: var(--sonne-dunkel); }
+.haken[aria-pressed=true]::before { content: '✓ '; }
+
+/* Allgemeine Knöpfe */
+.knopf {
+  min-height: 56px; padding: 0 22px; border-radius: 30px; border: 4px solid var(--sonne-dunkel);
+  background: #fff; font-size: 22px;
+}
+.knopf.haupt { background: var(--sonne); }
+.knopf.leise { border-color: #e0d6b8; color: #8a7d5c; font-size: 16px; min-height: 44px; margin-top: 18px; }
+.knopf:active { transform: scale(.96); }
+
+/* Rückmeldungen */
+.wackeln { animation: wackeln .4s; }
+@keyframes wackeln { 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+.blass { opacity: .45; }
+.stern { position: fixed; z-index: 50; pointer-events: none; line-height: 1; text-shadow: 0 0 3px #0004; }
+.fertig { padding: 20px 0; }
+.fertig h2 { font-size: 34px; margin: 10px 0 4px; }
+.fertig-sterne { color: var(--sonne-dunkel); font-size: 34px; margin: 0; letter-spacing: 4px; }
+
+/* Eltern-Bereich */
+dialog { border: 4px solid var(--sonne-dunkel); border-radius: var(--rund); background: var(--creme); color: var(--text); width: min(92vw, 420px); padding: 18px; }
+dialog::backdrop { background: #0006; }
+dialog label { display: block; text-align: left; margin: 10px 0 16px; }
+dialog input { display: block; width: 100%; margin-top: 6px; font: inherit; padding: 10px 12px; border-radius: 12px; border: 3px solid #cfc6a8; }
+
+/* Spiel-Bühne */
+.buehne { position: relative; }
+.fortschritt { display: flex; gap: 6px; justify-content: center; margin: 4px 0 12px; }
+.fortschritt i { width: 14px; height: 14px; border-radius: 50%; background: #e8dfc4; }
+.fortschritt i.ok { background: var(--wiese); }
+.aufgabe { font-size: 44px; margin: 10px 0 14px; letter-spacing: 1px; }
+.antworten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.antwort { min-height: 80px; border-radius: var(--rund); border: 4px solid var(--mathe-rand); background: #fff; font-size: 36px; }
+.antwort:active { transform: scale(.95); }
+
+/* ===== Fibel-Karten (Memory) – aus dem alten Memory ===== */
+.leiste { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 4px 0 10px; font-size: 18px; }
+.leiste select { font: inherit; min-height: 48px; border-radius: 14px; border: 3px solid var(--sonne-dunkel); background: #fff; padding: 0 8px; }
+.leiste .knopf { min-height: 48px; font-size: 18px; padding: 0 16px; }
+.brett { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (min-width: 480px) { .brett { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 700px) { .brett.viele { grid-template-columns: repeat(6, 1fr); } }
+.karte { touch-action: manipulation; position: relative; aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; container-type: inline-size; }
+.face { position: absolute; inset: 0; border-radius: 10cqw; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.front { background: radial-gradient(circle, #f3c96b55 2.2cqw, transparent 2.6cqw) 0 0/14cqw 14cqw, #fff6dc; border: 3cqw solid #f2b94b; }
+.front b { position: relative; background: #fffdf7; border: 1.5cqw dashed #e3a93a; border-radius: 8cqw; width: 88cqw; height: 72cqw; flex-direction: column; display: flex; align-items: center; justify-content: center; font-size: 20cqw; line-height: 1.25; }
+.front b.lang { font-size: 14.5cqw; }
+.front b.zahl { font-size: 26cqw; }
+.front b.zahl.aufg { font-size: 22cqw; border-color: var(--sonne-dunkel); border-style: solid; }
+.front b.zahl.erg { border-color: var(--mathe-rand); border-style: solid; }
+.q { z-index: 1; position: absolute; top: 2cqw; right: 2cqw; width: 17cqw; height: 17cqw; border-radius: 50%; background: #fff; border: 1cqw solid #555; font-size: 12cqw; line-height: 15cqw; font-style: normal; color: #222; }
+.back { background: repeating-linear-gradient(45deg, #8BC34A 0 6cqw, #9CCC65 6cqw 12cqw); border: 3cqw solid #689F38; }
+.back img { width: 62cqw; height: 62cqw; }
+.karte:not(.open) .front { display: none; }
+.karte.open .back { display: none; }
+.karte.done { opacity: .55; }
+mark { background: linear-gradient(transparent 24%, #ffe600 24% 82%, transparent 82%); color: inherit; border-radius: .3em; padding: 0; }
+.syl { display: inline-block; position: relative; padding-bottom: .3em; }
+.syl::after { content: ""; position: absolute; left: .04em; right: .04em; bottom: .02em; height: .28em; border-bottom: .08em solid #555; border-radius: 0 0 50% 50%; }
+.wort { display: inline-block; position: relative; }
+.front b.blau, .front b.rot, .front b.gruen, .front b.halb { border-width: 3cqw; border-style: dashed; }
+.front b.blau { border-color: #1457c8; } .front b.rot { border-color: #cc1f1f; } .front b.gruen { border-color: #157a2e; }
+.front b.halb { border-color: #1457c8 #157a2e #157a2e #1457c8; }
+.meldung { min-height: 1.4em; margin: 6px 0; }
+
+/* Druck */
+#druck { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body { background: #fff; display: block; }
+  #kopf, main, .wiese, dialog { display: none !important; }
+  #druck { display: block; }
+  .seite { width: 210mm; height: 296mm; display: grid; grid-template-columns: repeat(3, 62mm); grid-template-rows: repeat(4, 62mm); gap: 4mm; justify-content: center; align-content: center; break-after: page; overflow: hidden; }
+  .seite:last-child { break-after: auto; }
+  .seite .karte { width: 62mm; height: 62mm; outline: .2mm dashed #999; outline-offset: 2mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.frage { font-size: 22px; margin: 4px 0 12px; }
+
+/* Mengen */
+.mengen { display: grid; gap: 8px; margin: 0 auto 6px; }
+.teller-reihe { grid-template-columns: repeat(5, 1fr); }
+.teller { aspect-ratio: 1; background: url(../bilder/teller.svg) center/contain no-repeat; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; padding: 16%; gap: 0; }
+.teller .apfel { width: 33%; }
+.teller.r1 .apfel { width: 55%; } .teller.r2 .apfel { width: 45%; }
+.packungen { grid-template-columns: repeat(2, 1fr); }
+.packung { width: 100%; display: block; }
+.antwort.richtig { background: var(--mathe); }
+.antwort:disabled { cursor: default; }
+
+/* Reihen-Hüpfer */
+.folge { min-height: 1.6em; font-size: 24px; color: var(--mathe-text); margin: 0 0 8px; word-spacing: 2px; }
+.teich { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #B3E5FC; border-radius: 26px; padding: 14px; border: 4px solid #81D4FA; }
+.stein { position: relative; aspect-ratio: 10/7; border: 0; background: url(../bilder/stein.svg) center/contain no-repeat; font-size: 30px; color: var(--text); padding: 0; }
+.stein.leer { visibility: hidden; }
+.stein.ok { background-image: none; background-color: var(--mathe); border-radius: 40%; border: 4px solid var(--mathe-rand); }
+.hupf-biene { position: absolute; width: 54px; height: 54px; left: 0; top: 0; pointer-events: none; transition: transform .45s cubic-bezier(.3,1.6,.6,1); z-index: 2; }
+
+/* Teller füllen */
+.ziele { display: grid; gap: 8px; margin: 0 auto 12px; }
+.ziele.einzeln { grid-template-columns: repeat(5, 1fr); }
+.ziele.packung { grid-template-columns: repeat(3, 1fr); }
+.ziel { transition: transform .2s, box-shadow .2s; border-radius: 50%; }
+.ziel.voll { box-shadow: 0 0 0 4px var(--wiese); }
+.ziel.leuchtet { transform: scale(1.12); box-shadow: 0 0 0 6px var(--sonne); }
+.ziel.korb { border-radius: 14px; aspect-ratio: 12/7; background: url(../bilder/korb.svg) center/contain no-repeat; display: grid; place-items: center; padding: 6%; }
+.ziel.korb .packung { width: 92%; }
+.ziel .apfel, .ziel .packung { touch-action: none; cursor: grab; }
+.zaehlen { min-height: 1.5em; font-size: 26px; color: var(--mathe-text); margin: 0 0 8px; }
+.vorrat {
+  display: inline-flex; align-items: center; gap: 10px; touch-action: none; user-select: none; cursor: grab;
+  background: #fff; border: 4px dashed var(--deutsch-rand); border-radius: 22px; padding: 8px 18px; font-size: 18px;
+}
+.vorrat img { width: 64px; height: 64px; pointer-events: none; }
+.vorrat.packung img { width: 110px; height: 46px; }
+.geist { position: fixed; z-index: 40; pointer-events: none; width: 48px; height: 48px; transform: translate(-50%, -50%) scale(1.15); }
+.geist.packung { width: 110px; height: 46px; }
+.geist.zurueck { transition: left .35s ease-in, top .35s ease-in, opacity .35s; opacity: .2; }
+.vorrat { position: sticky; bottom: 12px; z-index: 3; box-shadow: 0 4px 0 #0001; }
+button, .antwort, .stein, .haken { touch-action: manipulation; }   /* kein Doppeltipp-Zoom */
+img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
+.ziel.korb .sack { width: 70%; touch-action: none; cursor: grab; }
+.geist.sack { width: 90px; height: 66px; }
+.vorrat.packung img { width: 90px; height: 66px; }
+.nw { white-space: nowrap; }

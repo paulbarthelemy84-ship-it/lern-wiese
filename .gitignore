@@ -1,0 +1,4 @@
+# lokale Werkzeug-Dateien
+.claude/
+.superpowers/
+node_modules/

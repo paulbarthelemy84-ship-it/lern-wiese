@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="6" y="10" width="52" height="44" rx="8" fill="#fff" stroke="#E57373" stroke-width="4"/>
+  <path d="M32 12v40" stroke="#E57373" stroke-width="3"/>
+  <text x="19" y="42" font-family="Andika, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#cc1f1f">A</text>
+  <text x="45" y="42" font-family="Andika, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#1457c8">b</text>
+</svg>

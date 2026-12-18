@@ -1,0 +1,6 @@
+// Alle Spiele laden. Ein neues Spiel = neue Datei in diesem Ordner + eine Zeile hier.
+import './woerter-memory.js';
+import './mengen.js';
+import './huepfer.js';
+import './teller.js';
+import './mal-memory.js';
