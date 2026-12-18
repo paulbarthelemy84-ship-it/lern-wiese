@@ -153,3 +153,11 @@ Start ──► Fach (Deutsch / Mathe) ──► Thema (z. B. Malreihen) ──�
 - Animationsdetails und Zeiten.
 - Die interne Code-Struktur innerhalb der oben genannten Dateien.
 - Die genaue Spalten-Aufteilung für das Memory am Tablet.
+
+
+## Änderungen am 18.12. (Rückmeldung nach dem ersten Spielen)
+
+- **Memory:** am Handy immer 4 Karten pro Reihe (vorher 3).
+- **Körbe füllen:** Es stehen immer 10 Körbe da. Gezeigt wird `? · 5 = 35`; sie entscheidet selbst, wie viele 5er-Säcke sie braucht, und drückt „Fertig“. Die App zählt die gefüllten Körbe mit (5, 10, 15 …) und sagt bei zu wenig/zu viel, wie viele Äpfel es sind.
+- **Neu – Hände zählen** (nur 5er- und 10er-Reihe): 5er = a offene Hände, 10er = a Kinder mit je 2 Händen. Ergebnis antippen.
+- **Neu – Punktefeld** (10 × 10 mit Lücke nach 5): abwechselnd „Welche Aufgabe siehst du?“ (markierter Teil, 3 Aufgaben zur Wahl) und „Zeige 4 · 5“ (letzten Punkt antippen, das Feld färbt sich).

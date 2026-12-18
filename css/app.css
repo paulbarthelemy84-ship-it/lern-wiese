@@ -117,8 +117,7 @@ dialog input { display: block; width: 100%; margin-top: 6px; font: inherit; padd
 .leiste { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 4px 0 10px; font-size: 18px; }
 .leiste select { font: inherit; min-height: 48px; border-radius: 14px; border: 3px solid var(--sonne-dunkel); background: #fff; padding: 0 8px; }
 .leiste .knopf { min-height: 48px; font-size: 18px; padding: 0 16px; }
-.brett { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-@media (min-width: 480px) { .brett { grid-template-columns: repeat(4, 1fr); } }
+.brett { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 @media (min-width: 700px) { .brett.viele { grid-template-columns: repeat(6, 1fr); } }
 .karte { touch-action: manipulation; position: relative; aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; container-type: inline-size; }
 .face { position: absolute; inset: 0; border-radius: 10cqw; overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -207,3 +206,37 @@ img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
 .geist.sack { width: 90px; height: 66px; }
 .vorrat.packung img { width: 90px; height: 66px; }
 .nw { white-space: nowrap; }
+
+/* Körbe füllen: 10 Körbe in 2 Fünferreihen */
+.ziele.koerbe { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ziele.koerbe .ziel.korb { aspect-ratio: 1; padding: 3px; border-radius: 8px 8px 16px 16px; border: 3px solid #A1887F; background: repeating-linear-gradient(0deg, #E8C99B 0 6px, #D7B07A 6px 8px); }
+.ziele.koerbe .ziel.korb .sack { width: 100%; }
+.vorrat-zeile { position: sticky; bottom: 12px; z-index: 3; display: flex; gap: 10px; justify-content: center; align-items: stretch; }
+.vorrat-zeile .vorrat { position: static; }
+.fertig-knopf { min-height: 72px; font-size: 24px; }
+
+/* Hände zählen */
+.haende { display: grid; gap: 6px; margin: 0 auto 6px; }
+.haende.einzeln { grid-template-columns: repeat(5, 1fr); }
+.haende.paare { grid-template-columns: repeat(3, 1fr); }
+.hand-gruppe { display: flex; justify-content: center; background: #fff; border: 3px solid #FFE0B2; border-radius: 16px; padding: 4px; }
+.haende.einzeln .hand-gruppe { border: 0; background: none; padding: 0; }
+.hand { width: 100%; max-width: 70px; }
+.haende.paare .hand { width: 50%; }
+.haende.paare .hand:first-child { transform: scaleX(-1); }   /* linke und rechte Hand */
+.antwort.lang { font-size: 26px; }
+
+/* Punktefeld 10 × 10 mit Lücke nach dem 5. Punkt */
+.punktefeld {
+  display: grid; grid-template-columns: repeat(5, 1fr) 8px repeat(5, 1fr); row-gap: 2px;
+  background: #fff; border: 4px solid var(--mathe-rand); border-radius: 18px; padding: 8px; margin: 0 auto 6px; max-width: 420px;
+}
+.punkt { aspect-ratio: 1; border: 0; padding: 0; background: none; display: grid; place-items: center; touch-action: manipulation; }
+.punkt::after { content: ''; width: 72%; aspect-ratio: 1; border-radius: 50%; background: #CFD8DC; }
+.punkt.an::after { background: #E53935; }
+.punktefeld .punkt:nth-child(10n + 6) { grid-column-start: 7; }   /* Lücke zwischen 5. und 6. Spalte */
+.punktefeld .punkt:nth-child(n + 51):nth-child(-n + 60) { margin-top: 8px; }   /* Lücke nach der 5. Zeile */
+button.punkt { cursor: pointer; }
+.vorrat-zeile .vorrat { flex: 1; justify-content: center; }
+.vorrat-zeile .vorrat span { white-space: nowrap; }
+.vorrat-zeile .vorrat img { width: 76px; height: 56px; }

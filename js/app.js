@@ -105,9 +105,10 @@ function thema(main, fachId, themaName) {
   const zeichne = () => {
     const leer = speicher.reihen().length === 0;
     liste.replaceChildren(...spiele.map(s => {
-      const gesperrt = s.braucheReihen && leer;
+      const passtNicht = s.nurReihen && !speicher.reihen().some(r => s.nurReihen.includes(r));
+      const gesperrt = s.braucheReihen && (leer || passtNicht);
       const k = kachel({ titel: s.titel, icon: s.icon, klasse: f.klasse + (gesperrt ? ' gesperrt' : ''),
-        hinweis: gesperrt ? 'Wähle zuerst eine Reihe' : '',
+        hinweis: leer ? 'Wähle zuerst eine Reihe' : passtNicht ? `Nur bei der ${s.nurReihen.join('er- und ')}er-Reihe` : '',
         onclick: () => { if (gesperrt) belohnung.falsch(null); else location.hash = `#/spiel/${s.id}`; } });
       return k;
     }));

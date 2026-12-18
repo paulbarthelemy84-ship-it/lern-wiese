@@ -4,3 +4,5 @@ import './mengen.js';
 import './huepfer.js';
 import './teller.js';
 import './mal-memory.js';
+import './haende.js';
+import './punktefeld.js';

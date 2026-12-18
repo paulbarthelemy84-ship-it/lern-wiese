@@ -1,7 +1,10 @@
-// Mathe: Körbe füllen – a · r bauen: ganze r-er-Säcke mit dem Finger in a Körbe ziehen (je 1 Sack pro Korb).
+// Mathe: Körbe füllen – Ziel „20 Äpfel mit 5er-Säcken“: Sie entscheidet selbst, wie viele der
+// 10 Körbe sie mit einem Sack füllt, drückt „Fertig“, und die App zählt mit: 5, 10, 15, 20 → 4 · 5 = 20.
 import { registriere } from './registry.js';
-import { aufgabenFuer } from '../aufgaben.js';
+import { aufgabenFuer, bewerteKoerbe } from '../aufgaben.js';
 import { sackURL } from '../bilder.js';
+
+const KOERBE = 10;
 
 registriere({
   id: 'teller',
@@ -20,44 +23,39 @@ registriere({
 
       const zeige = () => {
         const x = aufgaben[nr];
-        const platz = 1;                 // ein Sack pro Korb
         const bild = sackURL(x.r);
-        const art = 'sack';
-        let fertig = false;
+        let gesperrt = false;   // während des Zählens nicht ziehen
 
         container.innerHTML = `
           <div class="fortschritt">${aufgaben.map((_, i) => `<i class="${i < nr ? 'ok' : ''}"></i>`).join('')}</div>
-          <p class="aufgabe">${x.text}</p>
-          <p class="frage">Lege in jeden Korb einen <span class="nw">${x.r}er-Sack</span>.</p>
-          <div class="ziele packung"></div>
+          <p class="aufgabe">? · ${x.r} = ${x.ergebnis}</p>
+          <p class="frage">Lege genau <b>${x.ergebnis} Äpfel</b> in die Körbe – mit <span class="nw">${x.r}er-Säcken</span>.</p>
+          <div class="ziele koerbe"></div>
           <p class="zaehlen" aria-live="polite"></p>
-          <div class="vorrat packung" role="button" aria-label="Vorrat – zum Ziehen festhalten">
-            <img src="${bild}" alt=""><span>${x.r}er-Säcke<br>hier holen</span></div>`;
+          <div class="vorrat-zeile">
+            <div class="vorrat packung" role="button" aria-label="Vorrat – zum Ziehen festhalten">
+              <img src="${bild}" alt=""><span>${x.r}er-Säcke<br>hier holen</span></div>
+            <button class="knopf haupt fertig-knopf">Fertig ✓</button>
+          </div>`;
         const ziele = container.querySelector('.ziele');
         const vorrat = container.querySelector('.vorrat');
-        for (let i = 0; i < x.a; i++) {
+        const zaehlen = container.querySelector('.zaehlen');
+        for (let i = 0; i < KOERBE; i++) {
           const z = document.createElement('div');
           z.className = 'ziel korb';
           ziele.append(z);
         }
-
-        const inhalt = z => z.querySelectorAll('.' + art).length;
+        const voll = z => !!z.querySelector('.sack');
         const legeAb = z => {
           const img = document.createElement('img');
-          img.src = bild; img.alt = ''; img.className = art;
-          img.addEventListener('pointerdown', e => zieheVonTeller(e, img));
+          img.src = bild; img.alt = ''; img.className = 'sack';
+          img.addEventListener('pointerdown', e => zieheAusKorb(e, img));
           z.append(img);
-          z.classList.toggle('voll', inhalt(z) >= platz);
+          z.classList.add('voll');
+          zaehlen.textContent = '';
         };
 
-        // ----- Ziehen -----
-        const geist = (e) => {
-          const g = document.createElement('img');
-          g.src = bild; g.alt = ''; g.className = 'geist ' + art;
-          g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
-          document.body.append(g);
-          return g;
-        };
+        // ----- Ziehen (nur der Finger, der angefangen hat) -----
         const zielUnter = e => document.elementsFromPoint(e.clientX, e.clientY).map(el => el.closest?.('.ziel')).find(Boolean);
         const zurueckHuepfen = g => {
           const v = vorrat.getBoundingClientRect();
@@ -66,12 +64,17 @@ registriere({
           setTimeout(() => g.remove(), 380);
         };
         const ziehe = (e, quelle, beimLoslassen) => {
-          if (fertig) return;
+          if (gesperrt) return;
           e.preventDefault();
-          const g = geist(e);
-          try { quelle.setPointerCapture(e.pointerId); } catch { /* z. B. ältere Browser */ }
-          const bewege = ev => { g.style.left = ev.clientX + 'px'; g.style.top = ev.clientY + 'px'; };
+          const g = document.createElement('img');
+          g.src = bild; g.alt = ''; g.className = 'geist sack';
+          g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
+          document.body.append(g);
+          try { quelle.setPointerCapture(e.pointerId); } catch { /* ältere Browser */ }
+          const meiner = ev => ev.pointerId === e.pointerId;
+          const bewege = ev => { if (meiner(ev)) { g.style.left = ev.clientX + 'px'; g.style.top = ev.clientY + 'px'; } };
           const los = ev => {
+            if (!meiner(ev)) return;
             quelle.removeEventListener('pointermove', bewege);
             quelle.removeEventListener('pointerup', los);
             quelle.removeEventListener('pointercancel', los);
@@ -83,49 +86,58 @@ registriere({
         };
 
         vorrat.addEventListener('pointerdown', e => ziehe(e, vorrat, (z, g) => {
-          if (z && inhalt(z) < platz) { g.remove(); legeAb(z); pruefe(); }
-          else { zurueckHuepfen(g); if (z) ctx.belohnung.falsch(null); } // voll → hüpft zurück
+          if (z && !voll(z)) { g.remove(); legeAb(z); }
+          else { zurueckHuepfen(g); if (z) ctx.belohnung.falsch(null); }   // Korb schon voll
         }));
 
-        function zieheVonTeller(e, img) {
-          if (fertig) return;
+        function zieheAusKorb(e, img) {
+          if (gesperrt) return;
           const von = img.parentElement;
           img.style.visibility = 'hidden';
           ziehe(e, img, (z, g) => {
-            if (z === von || !z) {
-              if (z === von) { img.style.visibility = ''; g.remove(); return; }
-              img.remove(); von.classList.remove('voll'); zurueckHuepfen(g); return; // zurück in den Vorrat
-            }
-            if (inhalt(z) < platz) { img.remove(); von.classList.remove('voll'); g.remove(); legeAb(z); pruefe(); }
-            else { img.style.visibility = ''; zurueckHuepfen(g); ctx.belohnung.falsch(null); }
+            if (z === von) { img.style.visibility = ''; g.remove(); return; }
+            if (z && voll(z)) { img.style.visibility = ''; zurueckHuepfen(g); return; }
+            img.remove(); von.classList.remove('voll'); zaehlen.textContent = '';
+            if (z) { g.remove(); legeAb(z); } else zurueckHuepfen(g);   // daneben → zurück in den Vorrat
           });
         }
 
-        // ----- Alle voll? Dann gemeinsam zählen -----
-        function pruefe() {
-          const alle = [...ziele.children];
-          if (!alle.every(z => inhalt(z) === platz)) return;
-          fertig = true;
-          const zaehlen = container.querySelector('.zaehlen');
+        // ----- Fertig: gemeinsam zählen, dann prüfen -----
+        const knopf = container.querySelector('.fertig-knopf');
+        knopf.onclick = () => {
+          if (gesperrt) return;
+          const gefuellt = [...ziele.children].filter(voll);
+          if (!gefuellt.length) { ctx.belohnung.falsch(knopf); setTimeout(() => knopf.classList.remove('blass'), 600); return; }
+          gesperrt = true;
           const zahlen = [];
-          alle.forEach((z, i) => spaeter(() => {
-            alle.forEach(y => y.classList.remove('leuchtet'));
+          gefuellt.forEach((z, i) => spaeter(() => {
+            gefuellt.forEach(y => y.classList.remove('leuchtet'));
             z.classList.add('leuchtet');
             zahlen.push((i + 1) * x.r);
             zaehlen.textContent = zahlen.join(', ');
-          }, 200 + i * 650));
+          }, 150 + i * 600));
+          const ende = 150 + gefuellt.length * 600;
+          const { richtig, summe } = bewerteKoerbe(gefuellt.length, x);
           spaeter(() => {
-            alle.forEach(y => y.classList.remove('leuchtet'));
-            container.querySelector('.aufgabe').textContent = `${x.text} = ${x.ergebnis}`;
-            sterne++;
-            ctx.belohnung.richtig(container.querySelector('.aufgabe'));
-          }, 200 + alle.length * 650);
-          spaeter(() => {
-            nr++;
-            if (nr < aufgaben.length) zeige();
-            else ctx.belohnung.rundeFertig(container, { sterne, nochmal: runde, zurueck: ctx.zurueck });
-          }, 1800 + alle.length * 650);
-        }
+            gefuellt.forEach(y => y.classList.remove('leuchtet'));
+            if (richtig) {
+              container.querySelector('.aufgabe').textContent = `${x.text} = ${x.ergebnis}`;
+              zaehlen.textContent = `${zahlen.join(', ')} – genau richtig!`;
+              sterne++;
+              ctx.belohnung.richtig(container.querySelector('.aufgabe'));
+              spaeter(() => {
+                nr++;
+                if (nr < aufgaben.length) zeige();
+                else ctx.belohnung.rundeFertig(container, { sterne, nochmal: runde, zurueck: ctx.zurueck });
+              }, 1800);
+            } else {
+              zaehlen.textContent = `Das sind ${summe} Äpfel – du brauchst ${x.ergebnis}. ${summe < x.ergebnis ? 'Noch mehr Säcke!' : 'Zu viele Säcke!'}`;
+              ctx.belohnung.falsch(knopf);
+              setTimeout(() => knopf.classList.remove('blass'), 600);
+              gesperrt = false;
+            }
+          }, ende);
+        };
       };
       zeige();
     };
