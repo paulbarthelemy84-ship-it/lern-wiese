@@ -49,3 +49,14 @@ export const MALREIHEN = {
   reihen: [10, 5],     // diese Reihen kann man in der App auswählen
   standard: [10, 5],   // so viele sind beim ersten Start angehakt
 };
+
+// ---------- Kinder ----------
+// Jedes Kind hat ein Zeichen (aus Schule bzw. Vorschule), eine Farbe (CSS-Klasse)
+// und die Fächer, die beim ersten Start auf seiner Wiese erscheinen.
+// Welche Fächer es gibt, steht in FACH_IDS (Reihenfolge = Reihenfolge auf der Wiese).
+export const FACH_IDS = ['deutsch', 'mathe', 'buchstaben', 'zahlen'];
+
+export const KINDER = [
+  { id: 'axolotl', zeichen: 'bilder/axolotl.svg', klasse: 'axolotl', faecher: ['deutsch', 'mathe'] },   // Schulkind
+  { id: 'frosch', zeichen: 'bilder/frosch.svg', klasse: 'frosch', faecher: ['buchstaben', 'zahlen'] },  // Vorschulkind
+];

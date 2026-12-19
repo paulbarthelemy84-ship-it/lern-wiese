@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { WORTLISTEN, SILBEN, MALREIHEN } from '../inhalte.js';
+import { WORTLISTEN, SILBEN, MALREIHEN, KINDER, FACH_IDS } from '../inhalte.js';
 
 test('jede Wortliste hat id, titel und mindestens 6 Wörter', () => {
   for (const l of WORTLISTEN) {
@@ -19,3 +19,7 @@ test('Standard-Reihen sind verfügbare Reihen', () =>
 test('Reihen sind ganze Zahlen 1–10', () =>
   assert.ok(MALREIHEN.reihen.every(r => Number.isInteger(r) && r >= 1 && r <= 10)));
 test('Silbenliste ist übernommen', () => assert.equal(SILBEN.Computer, 'Com-pu-ter'));
+test('zwei Kinder: axolotl und frosch, Fächer sind bekannt', () => {
+  assert.deepEqual(KINDER.map(k => k.id), ['axolotl', 'frosch']);
+  for (const k of KINDER) assert.ok(k.faecher.length && k.faecher.every(f => FACH_IDS.includes(f)), k.id);
+});

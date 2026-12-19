@@ -62,3 +62,45 @@ test('reset setzt Sterne auf 0, Name bleibt', () => {
   assert.equal(s.sterne(), 0);
   assert.equal(erstelleSpeicher(f).name(), 'Lena');
 });
+
+test('jedes Kind hat eigene Sterne und eigenen Namen', () => {
+  const f = fake();
+  erstelleSpeicher(f, 'axolotl').addSterne(3);
+  erstelleSpeicher(f, 'frosch').setName('Max');
+  assert.equal(erstelleSpeicher(f, 'frosch').sterne(), 0);
+  assert.equal(erstelleSpeicher(f, 'axolotl').sterne(), 3);
+  assert.equal(erstelleSpeicher(f, 'axolotl').name(), '');
+  assert.equal(erstelleSpeicher(f, 'frosch').name(), 'Max');
+});
+test('alter Eintrag lernapp-v1 wandert ins Axolotl-Profil', () => {
+  const f = fake();
+  f.setItem('lernapp-v1', JSON.stringify({ sterne: 42, name: 'Lena', reihen: [5] }));
+  const s = erstelleSpeicher(f, 'axolotl');
+  assert.equal(s.sterne(), 42); assert.equal(s.name(), 'Lena'); assert.deepEqual(s.reihen(), [5]);
+  assert.equal(erstelleSpeicher(f, 'frosch').sterne(), 0);
+});
+test('eigener Axolotl-Eintrag schlägt lernapp-v1', () => {
+  const f = fake();
+  f.setItem('lernapp-v1', JSON.stringify({ sterne: 42 }));
+  erstelleSpeicher(f, 'axolotl').reset();
+  assert.equal(erstelleSpeicher(f, 'axolotl').sterne(), 0);
+});
+test('Standard-Fächer je Kind', () => {
+  assert.deepEqual(erstelleSpeicher(fake(), 'axolotl').faecher(), ['deutsch', 'mathe']);
+  assert.deepEqual(erstelleSpeicher(fake(), 'frosch').faecher(), ['buchstaben', 'zahlen']);
+});
+test('Fächer bleiben erhalten, unbekannte fallen weg, Reihenfolge wie FACH_IDS', () => {
+  const f = fake();
+  erstelleSpeicher(f, 'frosch').setFaecher(['zahlen', 'quatsch', 'deutsch']);
+  assert.deepEqual(erstelleSpeicher(f, 'frosch').faecher(), ['deutsch', 'zahlen']);
+});
+test('leere Fächer-Liste wird ignoriert', () => {
+  const s = erstelleSpeicher(fake(), 'frosch');
+  s.setFaecher([]);
+  assert.deepEqual(s.faecher(), ['buchstaben', 'zahlen']);
+});
+test('gespeicherte unbekannte Fächer werden ignoriert', () => {
+  const f = fake();
+  f.setItem('lernapp-kind-frosch', JSON.stringify({ faecher: ['weg', 'zahlen'] }));
+  assert.deepEqual(erstelleSpeicher(f, 'frosch').faecher(), ['zahlen']);
+});
