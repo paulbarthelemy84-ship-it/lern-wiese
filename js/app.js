@@ -1,28 +1,39 @@
 // App-Gerüst: Navigation über location.hash, Kopfzeile, Eltern-Bereich.
-//   #/                     Start
+//   #/                     „Wer spielt heute?“ (Auswahl des Kindes)
+//   #/wiese                Wiese des gewählten Kindes
 //   #/<fach>               Themen eines Fachs
 //   #/<fach>/<thema>       Spiele eines Themas (+ Reihen-Auswahl)
 //   #/spiel/<id>           ein Spiel
-import { WORTLISTEN, SILBEN, MALREIHEN } from '../inhalte.js';
+// Das gewählte Kind gilt nur bis zum Neuladen – danach kommt wieder die Auswahl.
+import { WORTLISTEN, SILBEN, MALREIHEN, KINDER } from '../inhalte.js';
 import { erstelleSpeicher } from './speicher.js';
 import { erstelleBelohnung } from './belohnung.js';
 import { spieleFuer, themenFuer, spielMitId } from './spiele/registry.js';
 import './spiele/alle.js';
 
-const speicher = erstelleSpeicher();
 const $ = s => document.querySelector(s);
 const FAECHER = {
   deutsch: { titel: 'Deutsch', icon: 'bilder/deutsch.svg', klasse: 'deutsch' },
   mathe: { titel: 'Mathe', icon: 'bilder/mathe.svg', klasse: 'mathe' },
+  buchstaben: { titel: 'Buchstaben', icon: 'bilder/buchstaben.svg', klasse: 'buchstaben' },
+  zahlen: { titel: 'Zahlen', icon: 'bilder/zahlen.svg', klasse: 'zahlen' },
 };
 let aufraeumen = null;
+let kind = null, speicher = null, belohnung = null;
 
 function zeigeSterne(n, huepfen = false) {
   const p = $('#sterne-zahl');
   p.textContent = n;
   if (huepfen) { p.parentElement.classList.remove('hopp'); void p.offsetWidth; p.parentElement.classList.add('hopp'); }
 }
-const belohnung = erstelleBelohnung(speicher, zeigeSterne);
+
+/** Macht ein Kind zum aktiven: eigener Speicher, eigene Belohnung, eigener Sterne-Zähler. */
+function waehleKind(id) {
+  kind = KINDER.find(k => k.id === id) || KINDER[0];
+  speicher = erstelleSpeicher(undefined, kind.id);
+  belohnung = erstelleBelohnung(speicher, zeigeSterne);
+  zeigeSterne(speicher.sterne());
+}
 
 function el(tag, attrs = {}, ...kinder) {
   const e = document.createElement(tag);
@@ -40,9 +51,14 @@ function kachel({ titel, icon, klasse = '', hinweis = '', onclick }) {
   return k;
 }
 
-function kopf({ titel = '', zurueck = null, zahnrad = false }) {
+function kopf({ titel = '', zurueck = null, zahnrad = false, auswahl = false }) {
   $('#zurueck').hidden = !zurueck;
   $('#zurueck').onclick = () => { location.hash = zurueck; };
+  const z = $('#kind-zeichen');
+  z.hidden = auswahl || !kind;
+  if (kind) z.querySelector('img').src = kind.zeichen;
+  z.onclick = () => { location.hash = '#/'; };
+  $('.sterne-pille').hidden = auswahl;
   $('#titel').textContent = titel;
   $('#zahnrad').hidden = !zahnrad;
 }
@@ -52,7 +68,23 @@ const einzelspiel = spiele => (spiele.length === 1 && !spiele[0].braucheReihen ?
 
 // ---------- Bildschirme ----------
 
-function start(main) {
+function werSpielt(main) {
+  kopf({ zahnrad: true, auswahl: true });
+  main.append(
+    el('div', { class: 'begruessung' },
+      el('img', { class: 'summi gross', src: 'bilder/summi.svg', alt: 'Biene Summi' }),
+      el('h1', { text: 'Wer spielt heute?' })),
+    el('div', { class: 'kacheln kinder' },
+      ...KINDER.map(k => {
+        const name = erstelleSpeicher(undefined, k.id).name();
+        const knopf = kachel({ titel: name, icon: k.zeichen, klasse: `kind ${k.klasse}`,
+          onclick: () => { waehleKind(k.id); location.hash = '#/wiese'; } });
+        knopf.setAttribute('aria-label', name || k.id);
+        return knopf;
+      })));
+}
+
+function wiese(main) {
   kopf({ zahnrad: true });
   const name = speicher.name();
   main.append(
@@ -61,16 +93,24 @@ function start(main) {
       el('h1', { text: name ? `Hallo ${name}!` : 'Hallo!' }),
       el('p', { text: 'Was möchtest du heute üben?' })),
     el('div', { class: 'kacheln' },
-      ...Object.entries(FAECHER).map(([id, f]) =>
+      ...speicher.faecher().map(id => [id, FAECHER[id]]).map(([id, f]) =>
         kachel({ titel: f.titel, icon: f.icon, klasse: f.klasse, onclick: () => { location.hash = `#/${id}`; } }))));
 }
 
 function fach(main, fachId) {
   const f = FAECHER[fachId];
-  if (!f) return start(main);
-  kopf({ titel: f.titel, zurueck: '#/' });
+  if (!f || !speicher.faecher().includes(fachId)) return wiese(main);
+  kopf({ titel: f.titel, zurueck: '#/wiese' });
+  const themen = themenFuer(fachId);
+  if (!themen.length) {
+    main.append(el('div', { class: 'kommt-bald' },
+      el('img', { class: 'summi gross', src: 'bilder/summi.svg', alt: 'Biene Summi' }),
+      el('img', { class: 'fach-bild', src: f.icon, alt: '' }),
+      el('p', { text: 'Kommt bald!' })));
+    return;
+  }
   main.append(el('div', { class: 'kacheln' },
-    ...themenFuer(fachId).map(t => {
+    ...themen.map(t => {
       const spiele = spieleFuer(fachId, t);
       const direkt = einzelspiel(spiele);
       return kachel({ titel: t, icon: spiele[0].themaIcon || spiele[0].icon, klasse: f.klasse,
@@ -99,7 +139,7 @@ function reihenAuswahl(onchange) {
 function thema(main, fachId, themaName) {
   const f = FAECHER[fachId];
   const spiele = spieleFuer(fachId, themaName);
-  if (!f || !spiele.length) return fach(main, fachId);
+  if (!f || !spiele.length || !speicher.faecher().includes(fachId)) return fach(main, fachId);
   kopf({ titel: themaName, zurueck: `#/${fachId}` });
   const liste = el('div', { class: 'kacheln' });
   const zeichne = () => {
@@ -120,7 +160,7 @@ function thema(main, fachId, themaName) {
 
 function spiel(main, id) {
   const s = spielMitId(id);
-  if (!s) return start(main);
+  if (!s) return wiese(main);
   const themaHash = einzelspiel(spieleFuer(s.fach, s.thema)) ? `#/${s.fach}` : `#/${s.fach}/${encodeURIComponent(s.thema)}`;
   if (s.braucheReihen && speicher.reihen().length === 0) { location.hash = themaHash; return; }
   kopf({ titel: s.titel, zurueck: themaHash });
@@ -142,7 +182,9 @@ function zeige() {
   main.className = '';
   let a, b;
   try { [a, b] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent); } catch { a = ''; }
-  if (!a) start(main);
+  if (!a) werSpielt(main);
+  else if (!kind) { location.replace('#/'); return; }
+  else if (a === 'wiese') wiese(main);
   else if (a === 'spiel') { main.className = 'im-spiel'; spiel(main, b); }
   else if (!b) fach(main, a);
   else thema(main, a, b);
@@ -153,6 +195,7 @@ function zeige() {
 
 function elternBereich() {
   const d = $('#eltern');
+  if (!kind) waehleKind(KINDER[0].id); // vorläufig – der Eltern-Bereich pro Kind folgt
   $('#eltern-name').value = speicher.name();
   d.showModal();
 }
@@ -171,7 +214,6 @@ function zahnradEinrichten() {
   $('#eltern-schliessen').onclick = () => $('#eltern').close();
 }
 
-zeigeSterne(speicher.sterne());
 zahnradEinrichten();
 window.addEventListener('hashchange', zeige);
 zeige();
