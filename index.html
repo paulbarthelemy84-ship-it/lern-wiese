@@ -31,11 +31,24 @@
   </label>
   <p class="eltern-titel">Fächer</p>
   <div id="eltern-faecher" class="reihe-knoepfe"></div>
+  <div id="eltern-buchstaben-bereich" hidden>
+    <p class="eltern-titel">Buchstaben</p>
+    <div id="eltern-buchstaben" class="reihe-knoepfe"></div>
+    <button id="eltern-laute" class="knopf">🎤 Laute aufnehmen</button>
+  </div>
   <div class="reihe-knoepfe">
     <button id="eltern-speichern" class="knopf haupt">Speichern</button>
     <button id="eltern-schliessen" class="knopf">Schließen</button>
   </div>
   <button id="eltern-reset" class="knopf leise">Sterne auf 0 setzen</button>
+</dialog>
+
+<dialog id="laute">
+  <h2>Laute aufnehmen</h2>
+  <p class="eltern-titel">Sprich den Laut so, wie ihn die Vorschule sagt (z. B. „mmm“). Die Aufnahmen bleiben auf diesem Gerät und gelten für alle Kinder.</p>
+  <p id="laute-hinweis" class="laute-hinweis" hidden></p>
+  <div id="laute-liste"></div>
+  <button id="laute-fertig" class="knopf haupt">Fertig</button>
 </dialog>
 
 <div id="druck"></div>

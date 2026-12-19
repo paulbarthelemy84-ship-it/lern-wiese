@@ -123,6 +123,18 @@ dialog::backdrop { background: #0006; }
 #eltern-faecher { margin-bottom: 16px; gap: 8px; }
 #eltern-faecher .haken { font-size: 18px; min-height: 44px; padding: 0 12px; }
 .eltern-titel { text-align: left; margin: 0 0 6px; }
+#eltern-buchstaben { gap: 6px; margin-bottom: 10px; }
+#eltern-buchstaben .haken { min-width: 54px; min-height: 44px; font-size: 20px; padding: 0 8px; }
+#eltern-buchstaben-bereich { margin-bottom: 16px; }
+.abc { font-family: Andika, sans-serif; color: var(--buchstaben-text); }
+.laut-zeile { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 2px dashed #e0d6b8; }
+.laut-zeile .abc { font-size: 34px; width: 40px; }
+.laut-zeile img { width: 44px; height: 44px; margin-right: auto; }
+.laut-zeile .rund { width: 48px; height: 48px; font-size: 22px; }
+.laut-zeile .rund:disabled { opacity: .35; }
+.rund.nimmt-auf { background: #E53935; border-color: #B71C1C; color: #fff; animation: hopp .8s infinite; }
+.laute-hinweis { color: #B71C1C; text-align: left; }
+#laute-liste { max-height: 60vh; overflow: auto; margin-bottom: 12px; }
 dialog label { display: block; text-align: left; margin: 10px 0 16px; }
 dialog input { display: block; width: 100%; margin-top: 6px; font: inherit; padding: 10px 12px; border-radius: 12px; border: 3px solid #cfc6a8; }
 

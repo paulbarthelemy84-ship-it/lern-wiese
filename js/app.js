@@ -5,7 +5,8 @@
 //   #/<fach>/<thema>       Spiele eines Themas (+ Reihen-Auswahl)
 //   #/spiel/<id>           ein Spiel
 // Das gewählte Kind gilt nur bis zum Neuladen – danach kommt wieder die Auswahl.
-import { WORTLISTEN, SILBEN, MALREIHEN, KINDER } from '../inhalte.js';
+import { WORTLISTEN, SILBEN, MALREIHEN, KINDER, BUCHSTABEN } from '../inhalte.js';
+import * as ton from './ton.js';
 import { erstelleSpeicher } from './speicher.js';
 import { erstelleBelohnung } from './belohnung.js';
 import { spieleFuer, themenFuer, spielMitId } from './spiele/registry.js';
@@ -177,6 +178,7 @@ function spiel(main, id) {
 
 function zeige() {
   if (aufraeumen) { try { aufraeumen(); } catch { /* egal */ } aufraeumen = null; }
+  ton.stopp();
   const main = $('#inhalt');
   main.replaceChildren();
   main.className = '';
@@ -194,35 +196,79 @@ function zeige() {
 // ---------- Eltern-Bereich (Zahnrad 1 s gedrückt halten) ----------
 
 // Der Dialog bearbeitet ein Kind (vorgewählt: das aktive, auf der Auswahl das erste).
-// Name und Fächer gelten erst mit „Speichern“, Sterne-Reset sofort nach Rückfrage.
-let bearbeitet = null, entwurf = [];
+// Name, Fächer und Buchstaben gelten erst mit „Speichern“, Sterne-Reset sofort nach Rückfrage.
+let bearbeitet = null, entwurf = [], entwurfBuchstaben = [];
+
+/** Häkchen-Knöpfe für eine Liste; der letzte gewählte bleibt (wackelt nur). */
+function hakenGruppe(ziel, eintraege, holen, setzen) {
+  ziel.replaceChildren(...eintraege.map(({ id, titel }) => {
+    const k = el('button', { class: 'haken', 'aria-pressed': String(holen().includes(id)), text: titel });
+    k.onclick = () => {
+      const liste = holen();
+      if (liste.includes(id)) {
+        if (liste.length === 1) { k.classList.remove('wackeln'); void k.offsetWidth; k.classList.add('wackeln'); return; }
+        setzen(liste.filter(x => x !== id));
+      } else setzen([...liste, id]);
+      k.setAttribute('aria-pressed', String(holen().includes(id)));
+    };
+    return k;
+  }));
+}
 
 function elternKind(id) {
   const ks = erstelleSpeicher(undefined, id);
   bearbeitet = id;
   entwurf = ks.faecher();
+  entwurfBuchstaben = ks.buchstaben();
   $('#eltern-name').value = ks.name();
   for (const b of $('#eltern-kinder').children) b.setAttribute('aria-pressed', String(b.dataset.kind === id));
   const name = ks.name() || id[0].toUpperCase() + id.slice(1);
   $('#eltern-reset').textContent = `Sterne von ${name} auf 0 setzen`;
-  zeichneFaecher();
+  // das letzte Fach bleibt – sonst wäre die Wiese leer
+  hakenGruppe($('#eltern-faecher'), Object.entries(FAECHER).map(([id, f]) => ({ id, titel: f.titel })),
+    () => entwurf, l => { entwurf = l; zeigeBuchstabenBereich(); });
+  hakenGruppe($('#eltern-buchstaben'), BUCHSTABEN.map(x => ({ id: x.b, titel: x.b })),
+    () => entwurfBuchstaben, l => { entwurfBuchstaben = l; });
+  zeigeBuchstabenBereich();
+}
+const zeigeBuchstabenBereich = () => { $('#eltern-buchstaben-bereich').hidden = !entwurf.includes('buchstaben'); };
+
+// ---------- Laute aufnehmen (für alle Kinder gleich) ----------
+let aufnahme = null; // { b, stopp() } während einer Aufnahme
+
+function zeichneLaute() {
+  $('#laute-liste').replaceChildren(...BUCHSTABEN.map(x => {
+    const laeuft = aufnahme?.b === x.b;
+    const auf = el('button', { class: 'rund' + (laeuft ? ' nimmt-auf' : ''), 'aria-label': laeuft ? `Aufnahme ${x.b} stoppen` : `Laut ${x.b} aufnehmen`, text: laeuft ? '⏹' : '🎤' });
+    const hoer = el('button', { class: 'rund', 'aria-label': `Laut ${x.b} anhören`, text: '▶' });
+    const weg = el('button', { class: 'rund', 'aria-label': `Laut ${x.b} löschen`, text: '🗑' });
+    hoer.disabled = weg.disabled = !ton.hatLaut(x.b) || laeuft;
+    auf.onclick = () => (laeuft ? aufnahme.stopp() : nimmLautAuf(x.b));
+    hoer.onclick = () => ton.sage([{ laut: x.b }]);
+    weg.onclick = async () => { if (confirm(`Aufnahme für ${x.b} löschen?`)) { await ton.loescheLaut(x.b); zeichneLaute(); } };
+    return el('div', { class: 'laut-zeile' },
+      el('b', { class: 'abc', text: x.b }), el('img', { src: x.bild, alt: x.wort }), auf, hoer, weg);
+  }));
 }
 
-function zeichneFaecher() {
-  $('#eltern-faecher').replaceChildren(...Object.entries(FAECHER).map(([id, f]) => {
-    const k = el('button', { class: 'haken', 'aria-pressed': String(entwurf.includes(id)), text: f.titel });
-    k.onclick = () => {
-      if (entwurf.includes(id)) {
-        if (entwurf.length === 1) { // das letzte Fach bleibt – sonst wäre die Wiese leer
-          k.classList.remove('wackeln'); void k.offsetWidth; k.classList.add('wackeln');
-          return;
-        }
-        entwurf = entwurf.filter(x => x !== id);
-      } else entwurf = [...entwurf, id];
-      k.setAttribute('aria-pressed', String(entwurf.includes(id)));
-    };
-    return k;
-  }));
+async function nimmLautAuf(b) {
+  if (aufnahme) return;
+  const hinweis = $('#laute-hinweis');
+  hinweis.hidden = true;
+  ton.stopp();
+  try {
+    const rec = await ton.nimmAuf();
+    aufnahme = { b, stopp: () => rec.stopp() };
+    zeichneLaute();
+    const blob = await rec.fertig;
+    if (blob.size) await ton.speichereLaut(b, blob);
+  } catch {
+    hinweis.textContent = 'Mikrofon nicht erlaubt – bitte in den Browser-Einstellungen freigeben.';
+    hinweis.hidden = false;
+  }
+  aufnahme = null;
+  zeichneLaute();
+  if (ton.hatLaut(b)) ton.sage([{ laut: b }]);
 }
 
 function elternBereich() {
@@ -239,14 +285,15 @@ function zahnradEinrichten() {
   const z = $('#zahnrad');
   let t = null;
   const los = () => { z.classList.add('drueckt'); t = setTimeout(() => { z.classList.remove('drueckt'); elternBereich(); }, 1000); };
-  const stopp = () => { clearTimeout(t); z.classList.remove('drueckt'); };
+  const loslassen = () => { clearTimeout(t); z.classList.remove('drueckt'); };
   z.addEventListener('pointerdown', los);
-  for (const e of ['pointerup', 'pointerleave', 'pointercancel']) z.addEventListener(e, stopp);
+  for (const e of ['pointerup', 'pointerleave', 'pointercancel']) z.addEventListener(e, loslassen);
   z.addEventListener('contextmenu', e => e.preventDefault());
   $('#eltern-speichern').onclick = () => {
     const ks = erstelleSpeicher(undefined, bearbeitet);
     ks.setName($('#eltern-name').value);
     ks.setFaecher(entwurf);
+    ks.setBuchstaben(entwurfBuchstaben);
     if (kind?.id === bearbeitet) waehleKind(bearbeitet);
     $('#eltern').close();
     zeige();
@@ -257,8 +304,12 @@ function zahnradEinrichten() {
     if (kind?.id === bearbeitet) waehleKind(bearbeitet);
   };
   $('#eltern-schliessen').onclick = () => $('#eltern').close();
+  $('#eltern-laute').onclick = () => { zeichneLaute(); $('#laute').showModal(); };
+  $('#laute-fertig').onclick = () => $('#laute').close();
+  $('#laute').addEventListener('close', () => { aufnahme?.stopp(); ton.stopp(); zeige(); });
 }
 
 zahnradEinrichten();
 window.addEventListener('hashchange', zeige);
+await ton.ladeLaute();
 zeige();

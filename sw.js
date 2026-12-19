@@ -4,7 +4,7 @@ const VERSION = 'lernapp-4';
 
 const DATEIEN = [
   './', 'index.html', 'inhalte.js', 'manifest.json', 'css/app.css', 'fonts/andika.woff2',
-  'js/app.js', 'js/aufgaben.js', 'js/buchstaben.js', 'js/bilder.js', 'js/belohnung.js', 'js/fibel.js', 'js/speicher.js',
+  'js/app.js', 'js/aufgaben.js', 'js/buchstaben.js', 'js/ton.js', 'js/bilder.js', 'js/belohnung.js', 'js/fibel.js', 'js/speicher.js',
   'js/spiele/alle.js', 'js/spiele/registry.js', 'js/spiele/memory.js', 'js/spiele/memory-logik.js',
   'js/spiele/woerter-memory.js', 'js/spiele/mengen.js', 'js/spiele/huepfer.js', 'js/spiele/teller.js',
   'js/spiele/mal-memory.js', 'js/spiele/mal-memory-paare.js', 'js/spiele/antwort-spiel.js', 'js/spiele/haende.js', 'js/spiele/punktefeld.js',
