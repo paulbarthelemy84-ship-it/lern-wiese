@@ -8,7 +8,9 @@ import { antwortOptionen } from '../aufgaben.js';
  *   (dann ruft sie fertig(true) selbst auf – siehe Punktefeld).
  * Standard (ohne Rückgabe-Optionen): Ergebnis-Knöpfe aus antwortOptionen.
  */
-export function antwortSpiel(container, ctx, { aufgaben: neueAufgaben, zeigeAufgabe }) {
+// Optionen dürfen statt Text ein Bild/HTML tragen: { wert, label, html } – label wird dann zum Vorlese-Namen.
+// beimRichtig(aufgabe) wird nach einer richtigen Antwort aufgerufen (z. B. für Ton).
+export function antwortSpiel(container, ctx, { aufgaben: neueAufgaben, zeigeAufgabe, beimRichtig }) {
   let timer = null;
   const runde = () => {
     const aufgaben = neueAufgaben();
@@ -25,7 +27,7 @@ export function antwortSpiel(container, ctx, { aufgaben: neueAufgaben, zeigeAufg
       container.innerHTML = `<div class="fortschritt">${aufgaben.map((_, i) => `<i class="${i < nr ? 'ok' : ''}"></i>`).join('')}</div>`;
       const flaeche = document.createElement('div');
       container.append(flaeche);
-      const geloest = el => { sterne++; ctx.belohnung.richtig(el); weiter(); };
+      const geloest = el => { sterne++; ctx.belohnung.richtig(el); beimRichtig?.(x); weiter(); };
       const frage = zeigeAufgabe(x, flaeche, { geloest, falsch: el => ctx.belohnung.falsch(el) });
       if (frage === null) return;   // Spiel sammelt die Antwort selbst ein
       const { optionen, richtig, loesung } = frage || {
@@ -38,8 +40,14 @@ export function antwortSpiel(container, ctx, { aufgaben: neueAufgaben, zeigeAufg
       let fertig = false;
       for (const o of optionen) {
         const b = document.createElement('button');
-        b.className = 'antwort' + (o.label.length > 3 ? ' lang' : '');
-        b.textContent = o.label;
+        if (o.html) {
+          b.className = 'antwort bild';
+          b.innerHTML = o.html;
+          b.setAttribute('aria-label', o.label);
+        } else {
+          b.className = 'antwort' + (o.label.length > 3 ? ' lang' : '');
+          b.textContent = o.label;
+        }
         b.onclick = () => {
           if (fertig || b.disabled) return;
           if (o.wert === richtig) {

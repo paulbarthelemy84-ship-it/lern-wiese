@@ -1,5 +1,5 @@
 // Spiele melden sich hier an. Ein Spiel ist:
-// { id, fach:'deutsch'|'mathe', thema, titel, icon, braucheReihen?, start(container, ctx) → aufräumen() }
+// { id, fach, thema, titel, icon, braucheReihen?, gesperrt?(ctx) → Hinweis oder '', start(container, ctx) → aufräumen() }
 const SPIELE = [];
 
 export function registriere(spiel) {

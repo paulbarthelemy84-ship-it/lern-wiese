@@ -133,6 +133,14 @@ dialog::backdrop { background: #0006; }
 .laut-zeile .rund { width: 48px; height: 48px; font-size: 22px; }
 .laut-zeile .rund:disabled { opacity: .35; }
 .rund.nimmt-auf { background: #E53935; border-color: #B71C1C; color: #fff; animation: hopp .8s infinite; }
+.antwort.bild { min-height: 100px; padding: 6px; display: grid; place-items: center; border-color: var(--buchstaben-rand); }
+.antwort.bild img { width: 90px; height: 90px; }
+.antwort .abc { font-size: 56px; line-height: 1; }
+.hoeren { position: absolute; right: 0; top: 0; }
+.frosch-kopf { position: relative; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 10px; }
+.frosch-kopf .abc.gross { font-size: 120px; line-height: 1; }
+.karte .front .abc { font-size: 22cqw; }
+.karte .front img { width: 80%; height: 80%; object-fit: contain; }
 .laute-hinweis { color: #B71C1C; text-align: left; }
 #laute-liste { max-height: 60vh; overflow: auto; margin-bottom: 12px; }
 dialog label { display: block; text-align: left; margin: 10px 0 16px; }

@@ -60,3 +60,8 @@ test('Mal-Memory: Aufgabenkarte mit Malpunkt, Ergebniskarte mit Zahl', () => {
   assert.ok(p.a.includes('·') && !p.a.includes('×'));
   assert.match(p.b, new RegExp(`>${p.ergebnis}<`));
 });
+test('Karten kennen ihre Seite', () => {
+  const m = erstelleMemory([{ id: 1, a: 'A', b: 'B' }]);
+  assert.deepEqual(m.karten.map(k => k.seite).sort(), ['a', 'b']);
+  assert.equal(m.karten.find(k => k.seite === 'a').html, 'A');
+});

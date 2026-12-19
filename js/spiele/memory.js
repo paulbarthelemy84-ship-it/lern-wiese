@@ -22,17 +22,26 @@ function drucke(paare, mitRueckseiten) { druckSeiten(paare, mitRueckseiten); win
 /**
  * container, ctx: vom App-Gerüst.
  * optionen: { paareFuer(n) → [{id,a,b}], anzahlOptionen: number[], alle: number, allePaare() → [{id,a,b}] }
+ *   Für Kinder, die noch nicht lesen: ohneLeiste: true (keine Auswahl, kein Zähler, kein Drucken),
+ *   anzahl: feste Paar-Zahl, beimAufdecken(karte {paarId, html, seite}) nach jedem Aufdecken.
  */
-export function memorySpiel(container, ctx, { paareFuer, anzahlOptionen, alle, allePaare }) {
+export function memorySpiel(container, ctx, { paareFuer, anzahlOptionen = [], alle, allePaare, ohneLeiste = false, anzahl: festeAnzahl, beimAufdecken }) {
   let timer = null, versuche = 0, gefunden = 0, spiel = null;
   const optionen = [...new Set([...anzahlOptionen.filter(n => n < alle), alle])];
-  let anzahl = optionen.includes(8) ? 8 : optionen[0];   // bleibt bei „Nochmal“ erhalten
+  let anzahl = festeAnzahl ?? (optionen.includes(8) ? 8 : optionen[0]);   // bleibt bei „Nochmal“ erhalten
   // Drucken über das Browser-Menü: Karten vorher aufbauen
-  const vorDruck = () => { if (!document.getElementById('druck').innerHTML) druckSeiten(allePaare(), false); };
+  const vorDruck = () => { if (!ohneLeiste && !document.getElementById('druck').innerHTML) druckSeiten(allePaare(), false); };
   window.addEventListener('beforeprint', vorDruck);
   let $, brett;
 
   function aufbauen() {
+  if (ohneLeiste) {
+    container.innerHTML = '<div class="brett"></div>';
+    $ = s => container.querySelector(s);
+    brett = $('.brett');
+    neu();
+    return;
+  }
   container.innerHTML = `
     <div class="leiste">
       <label>Paare <select class="anzahl">${optionen.map(n =>
@@ -57,7 +66,7 @@ export function memorySpiel(container, ctx, { paareFuer, anzahlOptionen, alle, a
   function neu() {
     clearTimeout(timer);
     versuche = 0; gefunden = 0;
-    $('.versuche').textContent = 0;
+    if (!ohneLeiste) $('.versuche').textContent = 0;
     const paare = paareFuer(anzahl);
     spiel = erstelleMemory(paare);
     brett.classList.toggle('viele', paare.length > 8);
@@ -75,9 +84,11 @@ export function memorySpiel(container, ctx, { paareFuer, anzahlOptionen, alle, a
     const erg = spiel.tippe(id);
     if (erg === 'ignoriert') return;
     b.classList.add('open');
-    b.setAttribute('aria-label', b.querySelector('.front').textContent);
+    b.setAttribute('aria-label', b.querySelector('.front').textContent || b.querySelector('.front img')?.alt || '');
+    beimAufdecken?.(spiel.karten[id]);
     if (erg === 'offen') return;
-    $('.versuche').textContent = ++versuche;
+    ++versuche;
+    if (!ohneLeiste) $('.versuche').textContent = versuche;
     if (erg === 'treffer') {
       const offen = [...brett.querySelectorAll('.karte.open:not(.done)')];
       offen.forEach(x => { x.classList.add('done'); ctx.belohnung.sterne(x); });

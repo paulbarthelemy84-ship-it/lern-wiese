@@ -114,8 +114,12 @@ function fach(main, fachId) {
     ...themen.map(t => {
       const spiele = spieleFuer(fachId, t);
       const direkt = einzelspiel(spiele);
-      return kachel({ titel: t, icon: spiele[0].themaIcon || spiele[0].icon, klasse: f.klasse,
-        onclick: () => { location.hash = direkt ? `#/spiel/${direkt.id}` : `#/${fachId}/${encodeURIComponent(t)}`; } });
+      const sperre = direkt?.gesperrt?.({ speicher }) || '';
+      return kachel({ titel: t, icon: spiele[0].themaIcon || spiele[0].icon, klasse: f.klasse + (sperre ? ' gesperrt' : ''), hinweis: sperre,
+        onclick: () => {
+          if (sperre) return belohnung.falsch(null);
+          location.hash = direkt ? `#/spiel/${direkt.id}` : `#/${fachId}/${encodeURIComponent(t)}`;
+        } });
     })));
 }
 
@@ -164,11 +168,12 @@ function spiel(main, id) {
   if (!s || !speicher.faecher().includes(s.fach)) { main.className = ''; return wiese(main); } // Spiel gehört nicht zu diesem Kind
   const themaHash = einzelspiel(spieleFuer(s.fach, s.thema)) ? `#/${s.fach}` : `#/${s.fach}/${encodeURIComponent(s.thema)}`;
   if (s.braucheReihen && speicher.reihen().length === 0) { location.hash = themaHash; return; }
+  if (s.gesperrt?.({ speicher })) { location.hash = themaHash; return; }
   kopf({ titel: s.titel, zurueck: themaHash });
   const buehne = el('div', { class: 'buehne' });
   main.append(buehne);
   aufraeumen = s.start(buehne, {
-    inhalte: { WORTLISTEN, SILBEN, MALREIHEN },
+    inhalte: { WORTLISTEN, SILBEN, MALREIHEN, BUCHSTABEN },
     speicher,
     reihen: speicher.reihen(),
     belohnung,

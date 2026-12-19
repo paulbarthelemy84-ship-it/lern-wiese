@@ -3,10 +3,10 @@ import { mische } from '../aufgaben.js';
 
 /**
  * paare: [{ id, a, b }] – a und b sind die HTML-Inhalte der beiden Karten (beim Wörter-Memory gleich).
- * Liefert karten [{ kartenId, paarId, html }] und tippe(kartenId) → 'offen' | 'treffer' | 'daneben' | 'ignoriert'.
+ * Liefert karten [{ kartenId, paarId, html, seite: 'a'|'b' }] und tippe(kartenId) → 'offen' | 'treffer' | 'daneben' | 'ignoriert'.
  */
 export function erstelleMemory(paare, rnd = Math.random) {
-  const karten = mische(paare.flatMap(p => [{ paarId: p.id, html: p.a }, { paarId: p.id, html: p.b }]), rnd)
+  const karten = mische(paare.flatMap(p => [{ paarId: p.id, html: p.a, seite: 'a' }, { paarId: p.id, html: p.b, seite: 'b' }]), rnd)
     .map((k, kartenId) => ({ ...k, kartenId }));
   let offen = [];
   const gefunden = new Set();
