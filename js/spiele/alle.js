@@ -6,3 +6,6 @@ import './teller.js';
 import './mal-memory.js';
 import './haende.js';
 import './punktefeld.js';
+import './abc-memory.js';
+import './welches-bild.js';
+import './welcher-buchstabe.js';

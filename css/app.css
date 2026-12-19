@@ -139,8 +139,11 @@ dialog::backdrop { background: #0006; }
 .hoeren { position: absolute; right: 0; top: 0; }
 .frosch-kopf { position: relative; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 10px; }
 .frosch-kopf .abc.gross { font-size: 120px; line-height: 1; }
-.karte .front .abc { font-size: 22cqw; }
+.karte .front b.abc { font-size: 64cqw; line-height: 1; background: none; border: 0; padding: 0; box-shadow: none; }
 .karte .front img { width: 80%; height: 80%; object-fit: contain; }
+.frosch-kopf.nur-ton { min-height: 120px; }
+.frosch-kopf.nur-ton .hoeren { position: static; width: 110px; height: 110px; font-size: 54px; }
+.frosch-kopf .bestaetigung { width: 90px; height: 90px; }
 .laute-hinweis { color: #B71C1C; text-align: left; }
 #laute-liste { max-height: 60vh; overflow: auto; margin-bottom: 12px; }
 dialog label { display: block; text-align: left; margin: 10px 0 16px; }
@@ -162,6 +165,7 @@ dialog input { display: block; width: 100%; margin-top: 6px; font: inherit; padd
 .leiste .knopf { min-height: 48px; font-size: 18px; padding: 0 16px; }
 .brett { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 @media (min-width: 700px) { .brett.viele { grid-template-columns: repeat(6, 1fr); } }
+.frosch-memory .brett { grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 480px; margin: 0 auto; }
 .karte { touch-action: manipulation; position: relative; aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; container-type: inline-size; }
 .face { position: absolute; inset: 0; border-radius: 10cqw; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .front { background: radial-gradient(circle, #f3c96b55 2.2cqw, transparent 2.6cqw) 0 0/14cqw 14cqw, #fff6dc; border: 3cqw solid #f2b94b; }
