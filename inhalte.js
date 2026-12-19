@@ -46,7 +46,7 @@ export const WORTLISTEN = [
 ];
 
 export const MALREIHEN = {
-  reihen: [10, 5],     // diese Reihen kann man in der App auswählen
+  reihen: [10, 5, 2, 1], // diese Reihen kann man in der App auswählen
   standard: [10, 5],   // so viele sind beim ersten Start angehakt
 };
 

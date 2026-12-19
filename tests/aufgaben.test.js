@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aufgabenFuer, antwortOptionen, huepferFolge, darstellung } from '../js/aufgaben.js';
+import { aufgabenFuer, antwortOptionen, huepferFolge, darstellung, aufgabe } from '../js/aufgaben.js';
 
 test('eine Reihe ergibt alle 10 Aufgaben genau einmal', () => {
   const a = aufgabenFuer([5]);
@@ -42,4 +42,11 @@ test('Hüpfer-Folge', () => assert.deepEqual(huepferFolge(5), [5, 10, 15, 20, 25
 test('Darstellung: 10er als Packung', () => {
   assert.equal(darstellung(10), 'packung');
   assert.equal(darstellung(5), 'einzeln');
+});
+test('1er- und 2er-Reihe: immer 3 verschiedene positive Antworten mit dem Ergebnis', () => {
+  for (const r of [1, 2]) for (let a = 1; a <= 10; a++) {
+    const o = antwortOptionen(aufgabe(a, r));
+    assert.equal(new Set(o).size, 3, `${a} · ${r}`);
+    assert.ok(o.includes(a * r) && o.every(n => n > 0), `${a} · ${r}`);
+  }
 });

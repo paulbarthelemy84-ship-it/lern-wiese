@@ -23,3 +23,6 @@ test('zwei Kinder: axolotl und frosch, Fächer sind bekannt', () => {
   assert.deepEqual(KINDER.map(k => k.id), ['axolotl', 'frosch']);
   for (const k of KINDER) assert.ok(k.faecher.length && k.faecher.every(f => FACH_IDS.includes(f)), k.id);
 });
+test('1er- und 2er-Reihe sind wählbar', () => {
+  assert.ok(MALREIHEN.reihen.includes(1) && MALREIHEN.reihen.includes(2));
+});

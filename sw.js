@@ -1,6 +1,6 @@
 // Offline-Speicher der Lern-Wiese.
 // WICHTIG: Nach jeder Änderung (z. B. neuer Stoff in inhalte.js) VERSION um eins erhöhen.
-const VERSION = 'lernapp-3';
+const VERSION = 'lernapp-4';
 
 const DATEIEN = [
   './', 'index.html', 'inhalte.js', 'manifest.json', 'css/app.css', 'fonts/andika.woff2',
