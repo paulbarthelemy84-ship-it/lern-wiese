@@ -9,25 +9,28 @@ import { antwortOptionen } from '../aufgaben.js';
  * Standard (ohne Rückgabe-Optionen): Ergebnis-Knöpfe aus antwortOptionen.
  */
 // Optionen dürfen statt Text ein Bild/HTML tragen: { wert, label, html } – label wird dann zum Vorlese-Namen.
-// beimRichtig(aufgabe) wird nach einer richtigen Antwort aufgerufen (z. B. für Ton).
+// beimRichtig(aufgabe) wird nach einer richtigen Antwort aufgerufen (z. B. für Ton). Liefert es ein
+// Promise (z. B. sage(…)), geht es erst weiter, wenn der Ton fertig ist – mindestens aber nach 1,1 s.
 export function antwortSpiel(container, ctx, { aufgaben: neueAufgaben, zeigeAufgabe, beimRichtig }) {
-  let timer = null;
+  let timer = null, vorbei = false;
   const runde = () => {
     const aufgaben = neueAufgaben();
     let nr = 0, sterne = 0;
-    const weiter = () => {
-      timer = setTimeout(() => {
+    const weiter = warten => {
+      const pause = new Promise(ok => { timer = setTimeout(ok, 1100); });
+      Promise.all([pause, warten]).then(() => {
+        if (vorbei) return;   // Spiel wurde inzwischen verlassen
         nr++;
         if (nr < aufgaben.length) zeige();
         else ctx.belohnung.rundeFertig(container, { sterne, nochmal: runde, zurueck: ctx.zurueck });
-      }, 1100);
+      });
     };
     const zeige = () => {
       const x = aufgaben[nr];
       container.innerHTML = `<div class="fortschritt">${aufgaben.map((_, i) => `<i class="${i < nr ? 'ok' : ''}"></i>`).join('')}</div>`;
       const flaeche = document.createElement('div');
       container.append(flaeche);
-      const geloest = el => { sterne++; ctx.belohnung.richtig(el); beimRichtig?.(x); weiter(); };
+      const geloest = el => { sterne++; ctx.belohnung.richtig(el); weiter(beimRichtig?.(x)); };
       const frage = zeigeAufgabe(x, flaeche, { geloest, falsch: el => ctx.belohnung.falsch(el) });
       if (frage === null) return;   // Spiel sammelt die Antwort selbst ein
       const { optionen, richtig, loesung } = frage || {
@@ -68,5 +71,5 @@ export function antwortSpiel(container, ctx, { aufgaben: neueAufgaben, zeigeAufg
     zeige();
   };
   runde();
-  return () => clearTimeout(timer);
+  return () => { vorbei = true; clearTimeout(timer); };
 }

@@ -153,6 +153,8 @@ dialog::backdrop { background: #0006; }
 .spur-feld .spur-pfeil { fill: #F9A825; stroke: none; }
 .spur-start { fill: #43A047; stroke: #fff; stroke-width: 2; }
 .spur-nummer { fill: #fff; font-size: 10px; text-anchor: middle; font-weight: 700; pointer-events: none; }
+.knopf.bild-knopf { font-size: 40px; min-width: 96px; min-height: 72px; }
+.frosch-kopf:has(+ .frosch-memory .fertig) { display: none; } /* Memory-Ende: kein 🔊 über „Super gemacht!“ */
 .laute-hinweis { color: #B71C1C; text-align: left; }
 #laute-liste { max-height: 60vh; overflow: auto; margin-bottom: 12px; }
 dialog label { display: block; text-align: left; margin: 10px 0 16px; }

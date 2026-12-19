@@ -316,5 +316,5 @@ function zahnradEinrichten() {
 
 zahnradEinrichten();
 window.addEventListener('hashchange', zeige);
-await ton.ladeLaute();
+await ton.mitZeitlimit(ton.ladeLaute(), 1500); // hängt der Speicher, startet die App trotzdem
 zeige();

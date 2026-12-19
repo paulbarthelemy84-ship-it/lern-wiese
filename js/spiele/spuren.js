@@ -1,6 +1,6 @@
 // Buchstaben (Frosch): Nachspuren wie im Heft – Strich für Strich, mit Startpunkt ①②③ und Pfeil.
 import { registriere } from './registry.js';
-import { froschKopf } from './frosch-kopf.js';
+import { froschKopf, froschCtx } from './frosch-kopf.js';
 import { gewaehlte, runde } from '../buchstaben.js';
 import { erstelleSpur } from '../spuren.js';
 import { sage, hatLaut } from '../ton.js';
@@ -22,7 +22,8 @@ registriere({
   thema: 'Nachspuren',
   titel: 'Nachspuren',
   icon: 'bilder/spuren.svg',
-  start(container, ctx) {
+  start(container, ctxEltern) {
+    const ctx = froschCtx(ctxEltern);
     const { BUCHSTABEN } = ctx.inhalte;
     let timer = null;
 

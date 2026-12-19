@@ -9,6 +9,19 @@ export function stimmeWaehlen(stimmen) {
   return de.find(s => /^de[-_]AT/i.test(s.lang)) || de.find(s => /^de[-_]DE/i.test(s.lang)) || de[0] || null;
 }
 
+/**
+ * Womit sprechen? Deutsche Stimme → diese. Nur fremde Stimmen → gar nicht (still statt Englisch).
+ * Leere Liste (Android lädt Stimmen oft erst später) → mit Sprache de-DE versuchen.
+ */
+export function stimmeFuer(stimmen) {
+  if (!stimmen.length) return { voice: null, lang: 'de-DE' };
+  const v = stimmeWaehlen(stimmen);
+  return v ? { voice: v, lang: v.lang } : null;
+}
+
+/** Wartet höchstens ms – damit ein hängender Speicher die App nicht blockiert. */
+export const mitZeitlimit = (p, ms) => Promise.race([p, new Promise(ok => setTimeout(ok, ms))]);
+
 // ---------- Laute im Speicher (IndexedDB) ----------
 const laute = new Map(); // Buchstabe → Blob
 
@@ -54,10 +67,11 @@ function sprich(text) {
   const ss = g.speechSynthesis;
   if (!ss || !g.SpeechSynthesisUtterance) return Promise.resolve();
   return new Promise(ok => {
+    const wahl = stimmeFuer(ss.getVoices?.() || []);
+    if (!wahl) return ok();
     const u = new g.SpeechSynthesisUtterance(text);
-    const stimme = stimmeWaehlen(ss.getVoices?.() || []);
-    if (stimme) u.voice = stimme;
-    u.lang = stimme?.lang || 'de-AT';
+    if (wahl.voice) u.voice = wahl.voice;
+    u.lang = wahl.lang;
     u.rate = 0.9;
     const t = setTimeout(ok, 6000);   // falls onend nie kommt
     u.onend = u.onerror = () => { clearTimeout(t); ok(); };

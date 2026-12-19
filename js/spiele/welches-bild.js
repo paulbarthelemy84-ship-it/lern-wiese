@@ -1,7 +1,7 @@
 // Buchstaben (Frosch): Laut hören + Buchstabe sehen → das passende Anlaut-Bild antippen.
 import { registriere } from './registry.js';
 import { antwortSpiel } from './antwort-spiel.js';
-import { froschKopf } from './frosch-kopf.js';
+import { froschKopf, froschCtx } from './frosch-kopf.js';
 import { gewaehlte, optionen, runde } from '../buchstaben.js';
 import { sage, hatLaut } from '../ton.js';
 
@@ -14,7 +14,8 @@ registriere({
   thema: 'Welches Bild?',
   titel: 'Welches Bild?',
   icon: 'bilder/welches-bild.svg',
-  start(container, ctx) {
+  start(container, ctxEltern) {
+    const ctx = froschCtx(ctxEltern);
     const { BUCHSTABEN } = ctx.inhalte;
     return antwortSpiel(container, ctx, {
       aufgaben: () => runde(gewaehlte(BUCHSTABEN, ctx.speicher.buchstaben()), 8),
@@ -27,7 +28,7 @@ registriere({
           loesung: '',
         };
       },
-      beimRichtig: x => sage([x.wort]),
+      beimRichtig: x => sage([x.wort]), // weiter erst, wenn das Wort gesagt ist
     });
   },
 });

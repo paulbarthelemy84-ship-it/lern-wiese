@@ -1,7 +1,7 @@
 // Buchstaben (Frosch): Laut hören → den passenden Buchstaben antippen. Nur Buchstaben mit Aufnahme.
 import { registriere } from './registry.js';
 import { antwortSpiel } from './antwort-spiel.js';
-import { froschKopf } from './frosch-kopf.js';
+import { froschKopf, froschCtx } from './frosch-kopf.js';
 import { gewaehlte, optionen, runde } from '../buchstaben.js';
 import { sage, hatLaut } from '../ton.js';
 import { BUCHSTABEN } from '../../inhalte.js';
@@ -16,7 +16,8 @@ registriere({
   titel: 'Welcher Buchstabe?',
   icon: 'bilder/welcher-buchstabe.svg',
   gesperrt: ({ speicher }) => (pool(speicher).length ? '' : 'Zuerst Laute aufnehmen'),
-  start(container, ctx) {
+  start(container, ctxEltern) {
+    const ctx = froschCtx(ctxEltern);
     let kopf = null;
     return antwortSpiel(container, ctx, {
       aufgaben: () => runde(pool(ctx.speicher), 8),
@@ -35,7 +36,7 @@ registriere({
         const bild = document.createElement('img');
         bild.src = x.bild; bild.alt = x.wort; bild.className = 'bestaetigung';
         kopf?.prepend(bild);
-        sage([{ laut: x.b }, x.wort]);
+        return sage([{ laut: x.b }, x.wort]); // weiter erst, wenn Laut und Wort gesagt sind
       },
     });
   },

@@ -51,8 +51,8 @@ export function erstelleBelohnung(speicher, zeigeSterne) {
       el.classList.add('wackeln');
       setTimeout(() => { el.classList.remove('wackeln'); el.classList.add('blass'); }, 400);
     },
-    /** Rundenende: „Super gemacht!“ mit Nochmal / Zurück. */
-    rundeFertig(container, { sterne: anzahl = 0, nochmal, zurueck }) {
+    /** Rundenende: „Super gemacht!“ mit Nochmal / Zurück. bilder: große Zeichen statt Text (für Kinder, die nicht lesen). */
+    rundeFertig(container, { sterne: anzahl = 0, nochmal, zurueck, bilder = false }) {
       const box = document.createElement('div');
       box.className = 'fertig';
       box.innerHTML = `
@@ -60,9 +60,11 @@ export function erstelleBelohnung(speicher, zeigeSterne) {
         <h2>Super gemacht!</h2>
         <p class="fertig-sterne">${'★'.repeat(Math.min(anzahl, 10))}${anzahl > 10 ? ' …' : ''}</p>
         <p>${anzahl} ${anzahl === 1 ? 'Stern' : 'Sterne'} gesammelt</p>
-        <div class="reihe-knoepfe">
-          <button class="knopf haupt" data-a="nochmal">Nochmal</button>
-          <button class="knopf" data-a="zurueck">Zurück</button>
+        <div class="reihe-knoepfe">${bilder
+          ? `<button class="knopf haupt bild-knopf" data-a="nochmal" aria-label="Nochmal">↻</button>
+          <button class="knopf bild-knopf" data-a="zurueck" aria-label="Zurück">←</button>`
+          : `<button class="knopf haupt" data-a="nochmal">Nochmal</button>
+          <button class="knopf" data-a="zurueck">Zurück</button>`}
         </div>`;
       container.replaceChildren(box);
       box.querySelector('[data-a=nochmal]').onclick = nochmal;

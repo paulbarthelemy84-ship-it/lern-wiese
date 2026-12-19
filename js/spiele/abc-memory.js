@@ -1,7 +1,7 @@
 // Buchstaben (Frosch): Memory – Buchstabe ↔ Anlaut-Bild. Ohne Text-Leiste, mit Ton beim Aufdecken.
 import { registriere } from './registry.js';
 import { memorySpiel } from './memory.js';
-import { froschKopf } from './frosch-kopf.js';
+import { froschKopf, froschCtx } from './frosch-kopf.js';
 import { memoryAuswahl } from '../buchstaben.js';
 import { sage } from '../ton.js';
 
@@ -13,7 +13,8 @@ registriere({
   thema: 'Buchstaben-Memory',
   titel: 'Buchstaben-Memory',
   icon: 'bilder/karten.svg',
-  start(container, ctx) {
+  start(container, ctxEltern) {
+    const ctx = froschCtx(ctxEltern);
     const { BUCHSTABEN } = ctx.inhalte;
     const auswahl = () => memoryAuswahl(BUCHSTABEN, ctx.speicher.buchstaben());
     const anzahl = auswahl().length;
