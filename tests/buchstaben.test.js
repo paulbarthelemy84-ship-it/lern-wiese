@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { BUCHSTABEN } from '../inhalte.js';
 import { gewaehlte, memoryAuswahl, optionen, runde } from '../js/buchstaben.js';
 
@@ -28,4 +29,7 @@ test('runde: richtige Länge, keine direkte Wiederholung', () => {
   for (let i = 1; i < r.length; i++) assert.notEqual(r[i].b, r[i - 1].b);
   assert.deepEqual(runde([], 8), []);
   assert.equal(runde(BUCHSTABEN.slice(0, 1), 3).length, 3);
+});
+test('jedes Anlaut-Bild existiert', () => {
+  for (const x of BUCHSTABEN) assert.ok(existsSync(new URL('../' + x.bild, import.meta.url)), x.bild);
 });
