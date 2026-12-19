@@ -6,18 +6,23 @@ const WOERTER = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieb
 /** Zahl als gesprochenes Wort („drei“) – sicherer für die Sprachausgabe als die Ziffer. */
 export const zahlWort = n => WOERTER[n] ?? String(n);
 
-/** 3 verschiedene Zahlen von 1 bis max, darunter das Ziel, gemischt. */
-export function zahlOptionen(ziel, max = 10, rnd = Math.random) {
-  const andere = mische(Array.from({ length: max }, (_, i) => i + 1).filter(n => n !== ziel), rnd).slice(0, 2);
+/**
+ * 3 verschiedene Zahlen von min bis max, darunter das Ziel, gemischt. Die falschen liegen nah am Ziel
+ * (höchstens 3 daneben), damit er wirklich zählt/rechnet statt grob zu schätzen.
+ */
+export function zahlOptionen(ziel, { min = 1, max = 10 } = {}, rnd = Math.random) {
+  const nah = [];
+  for (let n = Math.max(min, ziel - 3); n <= Math.min(max, ziel + 3); n++) if (n !== ziel) nah.push(n);
+  const andere = mische(nah, rnd).slice(0, 2);
   return mische([ziel, ...andere], rnd);
 }
 
-/** Aufgaben für „Wie viele?“: Würfel 1–6 oder Äpfel 1–10, nie dieselbe Zahl direkt hintereinander. */
+/** Aufgaben für „Wie viele?“: Zahl 1–10 gleich verteilt; bis 6 halb Würfel, halb Äpfel, nie dieselbe Zahl direkt hintereinander. */
 export function wieVieleAufgaben(anzahl, rnd = Math.random) {
   const aus = [];
   while (aus.length < anzahl) {
-    const art = rnd() < 0.5 ? 'wuerfel' : 'aepfel';
-    const n = 1 + Math.floor(rnd() * (art === 'wuerfel' ? 6 : 10));
+    const n = 1 + Math.floor(rnd() * 10);           // jede Zahl 1–10 gleich oft
+    const art = n <= 6 && rnd() < 0.5 ? 'wuerfel' : 'aepfel';
     if (aus.at(-1)?.n === n) continue;
     aus.push({ art, n });
   }

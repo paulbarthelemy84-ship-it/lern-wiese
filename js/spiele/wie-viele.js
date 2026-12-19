@@ -23,7 +23,7 @@ registriere({
         flaeche.append(froschKopf(ANSAGE, x.art === 'wuerfel' ? wuerfelHtml(x.n) : aepfel(x.n)));
         sage(ANSAGE);
         return {
-          optionen: zahlOptionen(x.n, x.art === 'wuerfel' ? 6 : 10).map(n => ({ wert: n, label: String(n) })),
+          optionen: zahlOptionen(x.n, { max: x.art === 'wuerfel' ? 6 : 10 }).map(n => ({ wert: n, label: String(n) })),
           richtig: x.n,
           loesung: '',
         };

@@ -11,7 +11,7 @@ test('zahlOptionen: 3 verschiedene im Bereich inkl. Ziel', () => {
     assert.equal(new Set(o).size, 3); assert.ok(o.includes(ziel));
     assert.ok(o.every(n => n >= 1 && n <= 10));
   }
-  for (let i = 0; i < 30; i++) assert.ok(zahlOptionen(2, 6).every(n => n <= 6));
+  for (let i = 0; i < 30; i++) assert.ok(zahlOptionen(2, { max: 6 }).every(n => n <= 6));
 });
 test('wieVieleAufgaben: Bereiche, beide Arten, keine direkte Wiederholung', () => {
   const a = wieVieleAufgaben(40);
@@ -33,4 +33,16 @@ test('WUERFEL_PUNKTE: n Punkte je Zahl, im Raster, ohne doppelte', () => {
     assert.equal(new Set(p.map(String)).size, n);
     assert.ok(p.flat().every(k => k >= 0 && k <= 2));
   }
+});
+test('zahlOptionen: falsche Antworten nah am Ziel (±3) und nicht unter min', () => {
+  for (const ziel of [2, 5, 10]) for (let i = 0; i < 50; i++) {
+    const o = zahlOptionen(ziel, { min: 2 });
+    assert.ok(o.every(n => Math.abs(n - ziel) <= 3 && n >= 2), `${ziel}: ${o}`);
+    assert.equal(new Set(o).size, 3);
+  }
+});
+test('wieVieleAufgaben: jede Zahl 1–10 etwa gleich oft', () => {
+  const zaehler = Array(11).fill(0);
+  for (const x of wieVieleAufgaben(4000)) zaehler[x.n]++;
+  for (let n = 1; n <= 10; n++) assert.ok(zaehler[n] > 300, `${n}: ${zaehler[n]}`); // gleichmäßig wären ~400
 });

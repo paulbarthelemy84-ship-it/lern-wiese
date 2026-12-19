@@ -22,7 +22,8 @@ registriere({
         flaeche.append(froschKopf(ansage(x), `<span class="wuerfel-plus">${wuerfelHtml(x.a)}<b>+</b>${wuerfelHtml(x.b)}</span>`));
         sage(ansage(x));
         return {
-          optionen: zahlOptionen(x.ergebnis, 10).map(n => ({ wert: n, label: String(n) })),
+          // mit zwei Würfeln ist 1 unmöglich
+          optionen: zahlOptionen(x.ergebnis, { min: 2 }).map(n => ({ wert: n, label: String(n) })),
           richtig: x.ergebnis,
           loesung: '',
         };
