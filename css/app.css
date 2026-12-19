@@ -118,6 +118,11 @@ main.im-spiel ~ .wiese { height: 14px; }
 /* Eltern-Bereich */
 dialog { border: 4px solid var(--sonne-dunkel); border-radius: var(--rund); background: var(--creme); color: var(--text); width: min(92vw, 420px); padding: 18px; }
 dialog::backdrop { background: #0006; }
+#eltern-kinder .haken { padding: 4px 12px; display: flex; align-items: center; gap: 4px; }
+#eltern-kinder .haken img { width: 40px; height: 40px; display: block; }
+#eltern-faecher { margin-bottom: 16px; gap: 8px; }
+#eltern-faecher .haken { font-size: 18px; min-height: 44px; padding: 0 12px; }
+.eltern-titel { text-align: left; margin: 0 0 6px; }
 dialog label { display: block; text-align: left; margin: 10px 0 16px; }
 dialog input { display: block; width: 100%; margin-top: 6px; font: inherit; padding: 10px 12px; border-radius: 12px; border: 3px solid #cfc6a8; }
 

@@ -193,11 +193,47 @@ function zeige() {
 
 // ---------- Eltern-Bereich (Zahnrad 1 s gedrückt halten) ----------
 
+// Der Dialog bearbeitet ein Kind (vorgewählt: das aktive, auf der Auswahl das erste).
+// Name und Fächer gelten erst mit „Speichern“, Sterne-Reset sofort nach Rückfrage.
+let bearbeitet = null, entwurf = [];
+
+function elternKind(id) {
+  const ks = erstelleSpeicher(undefined, id);
+  bearbeitet = id;
+  entwurf = ks.faecher();
+  $('#eltern-name').value = ks.name();
+  for (const b of $('#eltern-kinder').children) b.setAttribute('aria-pressed', String(b.dataset.kind === id));
+  const name = ks.name() || id[0].toUpperCase() + id.slice(1);
+  $('#eltern-reset').textContent = `Sterne von ${name} auf 0 setzen`;
+  zeichneFaecher();
+}
+
+function zeichneFaecher() {
+  $('#eltern-faecher').replaceChildren(...Object.entries(FAECHER).map(([id, f]) => {
+    const k = el('button', { class: 'haken', 'aria-pressed': String(entwurf.includes(id)), text: f.titel });
+    k.onclick = () => {
+      if (entwurf.includes(id)) {
+        if (entwurf.length === 1) { // das letzte Fach bleibt – sonst wäre die Wiese leer
+          k.classList.remove('wackeln'); void k.offsetWidth; k.classList.add('wackeln');
+          return;
+        }
+        entwurf = entwurf.filter(x => x !== id);
+      } else entwurf = [...entwurf, id];
+      k.setAttribute('aria-pressed', String(entwurf.includes(id)));
+    };
+    return k;
+  }));
+}
+
 function elternBereich() {
-  const d = $('#eltern');
-  if (!kind) waehleKind(KINDER[0].id); // vorläufig – der Eltern-Bereich pro Kind folgt
-  $('#eltern-name').value = speicher.name();
-  d.showModal();
+  $('#eltern-kinder').replaceChildren(...KINDER.map(k => {
+    const b = el('button', { class: 'haken', 'data-kind': k.id, 'aria-label': k.id },
+      el('img', { src: k.zeichen, alt: '' }));
+    b.onclick = () => elternKind(k.id);
+    return b;
+  }));
+  elternKind(kind && location.hash.replace(/^#\/?/, '') ? kind.id : KINDER[0].id);
+  $('#eltern').showModal();
 }
 function zahnradEinrichten() {
   const z = $('#zahnrad');
@@ -207,9 +243,18 @@ function zahnradEinrichten() {
   z.addEventListener('pointerdown', los);
   for (const e of ['pointerup', 'pointerleave', 'pointercancel']) z.addEventListener(e, stopp);
   z.addEventListener('contextmenu', e => e.preventDefault());
-  $('#eltern-speichern').onclick = () => { speicher.setName($('#eltern-name').value); $('#eltern').close(); zeige(); };
+  $('#eltern-speichern').onclick = () => {
+    const ks = erstelleSpeicher(undefined, bearbeitet);
+    ks.setName($('#eltern-name').value);
+    ks.setFaecher(entwurf);
+    if (kind?.id === bearbeitet) waehleKind(bearbeitet);
+    $('#eltern').close();
+    zeige();
+  };
   $('#eltern-reset').onclick = () => {
-    if (confirm('Wirklich alle Sterne auf 0 setzen?')) { speicher.reset(); zeigeSterne(0); }
+    if (!confirm('Wirklich alle Sterne dieses Kindes auf 0 setzen?')) return;
+    erstelleSpeicher(undefined, bearbeitet).reset();
+    if (kind?.id === bearbeitet) waehleKind(bearbeitet);
   };
   $('#eltern-schliessen').onclick = () => $('#eltern').close();
 }
