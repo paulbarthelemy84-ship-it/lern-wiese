@@ -144,6 +144,15 @@ dialog::backdrop { background: #0006; }
 .frosch-kopf.nur-ton { min-height: 120px; }
 .frosch-kopf.nur-ton .hoeren { position: static; width: 110px; height: 110px; font-size: 54px; }
 .frosch-kopf .bestaetigung { width: 90px; height: 90px; }
+.spur-feld { display: block; width: 100%; max-width: 440px; max-height: 62vh; aspect-ratio: 1; margin: 0 auto; touch-action: none; user-select: none;
+  background: #fff; border: 4px solid var(--buchstaben-rand); border-radius: var(--rund); }
+.spur-feld path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.spur-grau { stroke: #f1e9d2; stroke-width: 12; }
+.spur-aktuell { stroke: #e2d3ad; stroke-width: 12; }
+.spur-fertig, .spur-gruen { stroke: #66BB6A; stroke-width: 12; }
+.spur-feld .spur-pfeil { fill: #F9A825; stroke: none; }
+.spur-start { fill: #43A047; stroke: #fff; stroke-width: 2; }
+.spur-nummer { fill: #fff; font-size: 10px; text-anchor: middle; font-weight: 700; pointer-events: none; }
 .laute-hinweis { color: #B71C1C; text-align: left; }
 #laute-liste { max-height: 60vh; overflow: auto; margin-bottom: 12px; }
 dialog label { display: block; text-align: left; margin: 10px 0 16px; }

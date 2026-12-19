@@ -9,3 +9,4 @@ import './punktefeld.js';
 import './abc-memory.js';
 import './welches-bild.js';
 import './welcher-buchstabe.js';
+import './spuren.js';
