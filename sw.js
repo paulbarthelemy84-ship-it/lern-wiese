@@ -1,6 +1,6 @@
 // Offline-Speicher der Lern-Wiese.
 // WICHTIG: Nach jeder Änderung (z. B. neuer Stoff in inhalte.js) VERSION um eins erhöhen.
-const VERSION = 'lernapp-2';
+const VERSION = 'lernapp-3';
 
 const DATEIEN = [
   './', 'index.html', 'inhalte.js', 'manifest.json', 'css/app.css', 'fonts/andika.woff2',
@@ -10,7 +10,7 @@ const DATEIEN = [
   'js/spiele/mal-memory.js', 'js/spiele/mal-memory-paare.js', 'js/spiele/antwort-spiel.js', 'js/spiele/haende.js', 'js/spiele/punktefeld.js',
   'bilder/summi.svg', 'bilder/apfel.svg', 'bilder/teller.svg', 'bilder/korb.svg', 'bilder/packung.svg',
   'bilder/stein.svg', 'bilder/karten.svg', 'bilder/deutsch.svg', 'bilder/mathe.svg',
-  'bilder/hand.svg', 'bilder/punktefeld.svg', 'bilder/icon-192.png', 'bilder/icon-512.png',
+  'bilder/hand.svg', 'bilder/punktefeld.svg', 'bilder/axolotl.svg', 'bilder/frosch.svg', 'bilder/buchstaben.svg', 'bilder/zahlen.svg', 'bilder/icon-192.png', 'bilder/icon-512.png',
 ];
 
 self.addEventListener('install', e => {

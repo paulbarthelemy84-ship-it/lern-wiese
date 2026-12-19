@@ -6,6 +6,10 @@
   --braun: #5D4037; --text: #3E2723;
   --deutsch: #FFCDD2; --deutsch-rand: #E57373; --deutsch-text: #8e1b1b;
   --mathe: #C8E6C9; --mathe-rand: #66BB6A; --mathe-text: #1b5e20;
+  --axolotl: #F8BBD0; --axolotl-rand: #EC407A; --axolotl-text: #880E4F;
+  --frosch: #B2DFDB; --frosch-rand: #26A69A; --frosch-text: #004D40;
+  --buchstaben: #FFE0B2; --buchstaben-rand: #FB8C00; --buchstaben-text: #E65100;
+  --zahlen: #BBDEFB; --zahlen-rand: #42A5F5; --zahlen-text: #0D47A1;
   --rund: 18px;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,6 +72,20 @@ main.im-spiel ~ .wiese { height: 14px; }
 .kachel.deutsch { background: var(--deutsch); border-color: var(--deutsch-rand); color: var(--deutsch-text); }
 .kachel.mathe { background: var(--mathe); border-color: var(--mathe-rand); color: var(--mathe-text); }
 .kachel.gesperrt { filter: grayscale(.7); opacity: .7; }
+.kachel.axolotl { background: var(--axolotl); border-color: var(--axolotl-rand); color: var(--axolotl-text); }
+.kachel.frosch { background: var(--frosch); border-color: var(--frosch-rand); color: var(--frosch-text); }
+.kachel.buchstaben { background: var(--buchstaben); border-color: var(--buchstaben-rand); color: var(--buchstaben-text); }
+.kachel.zahlen { background: var(--zahlen); border-color: var(--zahlen-rand); color: var(--zahlen-text); }
+.kachel.buchstaben img, .kachel.zahlen img { width: 80px; height: 80px; }
+/* „Wer spielt heute?“ – große Kachel je Kind, Zeichen oben, Name darunter */
+.kachel.kind { flex-direction: column; justify-content: center; min-height: 200px; text-align: center; gap: 6px; }
+.kachel.kind img { width: 120px; height: 120px; }
+.kachel.kind .kachel-text { min-height: 1.2em; font-size: 22px; }
+.kacheln.kinder { grid-template-columns: 1fr 1fr; }
+#kind-zeichen img { width: 40px; height: 40px; }
+.kommt-bald { padding-top: 20px; }
+.kommt-bald .fach-bild { width: 120px; height: 120px; display: block; margin: 16px auto 8px; }
+.kommt-bald p { font-size: 26px; color: var(--braun); margin: 0; }
 
 /* Reihen-Auswahl */
 .reihen { background: #fff; border: 3px dashed var(--sonne-dunkel); border-radius: var(--rund); padding: 10px 12px 14px; margin-bottom: 16px; }
