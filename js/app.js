@@ -160,7 +160,7 @@ function thema(main, fachId, themaName) {
 
 function spiel(main, id) {
   const s = spielMitId(id);
-  if (!s) return wiese(main);
+  if (!s || !speicher.faecher().includes(s.fach)) { main.className = ''; return wiese(main); } // Spiel gehört nicht zu diesem Kind
   const themaHash = einzelspiel(spieleFuer(s.fach, s.thema)) ? `#/${s.fach}` : `#/${s.fach}/${encodeURIComponent(s.thema)}`;
   if (s.braucheReihen && speicher.reihen().length === 0) { location.hash = themaHash; return; }
   kopf({ titel: s.titel, zurueck: themaHash });
