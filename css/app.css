@@ -159,6 +159,13 @@ dialog::backdrop { background: #0006; }
   padding: 12%; box-sizing: border-box; background: #fff; border: 3px solid var(--zahlen-rand); border-radius: 18%; vertical-align: middle; }
 .wuerfel i { width: 72%; aspect-ratio: 1; margin: auto; border-radius: 50%; background: var(--zahlen-text); }
 .karte .front .wuerfel { width: 78%; border-width: 2px; }
+.frosch-kopf .wuerfel { width: 130px; }
+.frosch-kopf:has(.aepfel-feld, .wuerfel-plus) { padding-top: 56px; } /* breiter Inhalt: unter den 🔊-Knopf */
+.wuerfel-plus { display: flex; align-items: center; gap: 10px; }
+.wuerfel-plus .wuerfel { width: 110px; }
+.wuerfel-plus b { font-size: 56px; color: var(--zahlen-text); }
+.aepfel-feld { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; justify-content: center; }
+.aepfel-feld img { width: 48px; height: 48px; }
 .laute-hinweis { color: #B71C1C; text-align: left; }
 #laute-liste { max-height: 60vh; overflow: auto; margin-bottom: 12px; }
 dialog label { display: block; text-align: left; margin: 10px 0 16px; }

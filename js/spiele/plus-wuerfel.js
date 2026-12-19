@@ -1,0 +1,33 @@
+// Zahlen (Frosch): Plus mit Würfeln – zwei Würfelbilder addieren (Ergebnis ≤ 10), eine von 3 Zahlen antippen.
+import { registriere } from './registry.js';
+import { antwortSpiel } from './antwort-spiel.js';
+import { froschKopf, froschCtx } from './frosch-kopf.js';
+import { wuerfelHtml } from './wuerfel.js';
+import { zahlWort, zahlOptionen, plusAufgaben } from '../zahlen.js';
+import { sage } from '../ton.js';
+
+const ansage = x => [`Wie viel ist ${zahlWort(x.a)} plus ${zahlWort(x.b)}?`];
+
+registriere({
+  id: 'plus-wuerfel',
+  fach: 'zahlen',
+  thema: 'Plus mit Würfeln',
+  titel: 'Plus mit Würfeln',
+  icon: 'bilder/plus-wuerfel.svg',
+  start(container, ctxEltern) {
+    const ctx = froschCtx(ctxEltern);
+    return antwortSpiel(container, ctx, {
+      aufgaben: () => plusAufgaben(8),
+      zeigeAufgabe(x, flaeche) {
+        flaeche.append(froschKopf(ansage(x), `<span class="wuerfel-plus">${wuerfelHtml(x.a)}<b>+</b>${wuerfelHtml(x.b)}</span>`));
+        sage(ansage(x));
+        return {
+          optionen: zahlOptionen(x.ergebnis, 10).map(n => ({ wert: n, label: String(n) })),
+          richtig: x.ergebnis,
+          loesung: '',
+        };
+      },
+      beimRichtig: x => sage([`${zahlWort(x.a)} plus ${zahlWort(x.b)} ist ${zahlWort(x.ergebnis)}`]),
+    });
+  },
+});

@@ -11,3 +11,5 @@ import './welches-bild.js';
 import './welcher-buchstabe.js';
 import './spuren.js';
 import './wuerfel-memory.js';
+import './wie-viele.js';
+import './plus-wuerfel.js';
