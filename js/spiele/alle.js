@@ -13,3 +13,4 @@ import './spuren.js';
 import './wuerfel-memory.js';
 import './wie-viele.js';
 import './plus-wuerfel.js';
+import './zahlen-huepfer.js';

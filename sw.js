@@ -1,6 +1,6 @@
 // Offline-Speicher der Lern-Wiese.
 // WICHTIG: Nach jeder Änderung (z. B. neuer Stoff in inhalte.js) VERSION um eins erhöhen.
-const VERSION = 'lernapp-5';
+const VERSION = 'lernapp-6';
 
 const DATEIEN = [
   './', 'index.html', 'inhalte.js', 'manifest.json', 'css/app.css', 'fonts/andika.woff2',
@@ -8,7 +8,7 @@ const DATEIEN = [
   'js/spiele/alle.js', 'js/spiele/registry.js', 'js/spiele/memory.js', 'js/spiele/memory-logik.js',
   'js/spiele/woerter-memory.js', 'js/spiele/mengen.js', 'js/spiele/huepfer.js', 'js/spiele/teller.js',
   'js/spiele/mal-memory.js', 'js/spiele/mal-memory-paare.js', 'js/spiele/antwort-spiel.js', 'js/spiele/haende.js', 'js/spiele/punktefeld.js',
-  'js/spiele/frosch-kopf.js', 'js/spiele/abc-memory.js', 'js/spiele/welches-bild.js', 'js/spiele/welcher-buchstabe.js', 'js/spiele/spuren.js', 'js/spuren.js', 'js/zahlen.js', 'js/spiele/wuerfel.js', 'js/spiele/wuerfel-memory.js', 'js/spiele/wie-viele.js', 'js/spiele/plus-wuerfel.js',
+  'js/spiele/frosch-kopf.js', 'js/spiele/abc-memory.js', 'js/spiele/welches-bild.js', 'js/spiele/welcher-buchstabe.js', 'js/spiele/spuren.js', 'js/spuren.js', 'js/zahlen.js', 'js/spiele/wuerfel.js', 'js/spiele/wuerfel-memory.js', 'js/spiele/wie-viele.js', 'js/spiele/plus-wuerfel.js', 'js/spiele/zahlen-huepfer.js',
   'bilder/summi.svg', 'bilder/apfel.svg', 'bilder/teller.svg', 'bilder/korb.svg', 'bilder/packung.svg',
   'bilder/stein.svg', 'bilder/karten.svg', 'bilder/deutsch.svg', 'bilder/mathe.svg',
   'bilder/hand.svg', 'bilder/punktefeld.svg', 'bilder/axolotl.svg', 'bilder/frosch.svg', 'bilder/buchstaben.svg', 'bilder/zahlen.svg', 'bilder/anlaut-teddy.svg', 'bilder/anlaut-katze.svg', 'bilder/anlaut-mama.svg', 'bilder/anlaut-papa.svg', 'bilder/anlaut-ufo.svg', 'bilder/anlaut-elefant.svg', 'bilder/anlaut-delfin.svg', 'bilder/anlaut-insel.svg', 'bilder/anlaut-ani.svg', 'bilder/anlaut-leo.svg', 'bilder/anlaut-oma.svg', 'bilder/welches-bild.svg', 'bilder/welcher-buchstabe.svg', 'bilder/spuren.svg', 'bilder/wuerfel.svg', 'bilder/plus-wuerfel.svg',
