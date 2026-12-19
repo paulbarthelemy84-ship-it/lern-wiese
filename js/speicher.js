@@ -1,17 +1,18 @@
 // Sterne, Name, Fächer und Reihen-Auswahl im Speicher des Geräts – je Kind ein eigener Eintrag.
 // Fehlender oder kaputter Speicher (privater Modus) → es läuft mit Standardwerten weiter.
-import { MALREIHEN, KINDER, FACH_IDS } from '../inhalte.js';
+import { MALREIHEN, KINDER, FACH_IDS, BUCHSTABEN } from '../inhalte.js';
 
 const ALT = 'lernapp-v1'; // Eintrag aus der Zeit mit nur einem Kind → gehört dem Axolotl
 
 const nurBekannte = liste => FACH_IDS.filter(f => liste.includes(f));
+const nurBekannteBuchstaben = liste => BUCHSTABEN.map(x => x.b).filter(b => liste.includes(b));
 
 export function erstelleSpeicher(store, kindId = 'axolotl') {
   // Schon der Zugriff auf localStorage kann werfen (z. B. „Cookies blockieren“ in Safari)
   if (store === undefined) { try { store = globalThis.localStorage; } catch { store = null; } }
   const kind = KINDER.find(k => k.id === kindId) || KINDER[0];
   const schluessel = `lernapp-kind-${kind.id}`;
-  const standard = () => ({ sterne: 0, name: '', reihen: [...MALREIHEN.standard], faecher: [...kind.faecher] });
+  const standard = () => ({ sterne: 0, name: '', reihen: [...MALREIHEN.standard], faecher: [...kind.faecher], buchstaben: BUCHSTABEN.map(x => x.b) });
   let d = standard();
   try {
     let roh = store?.getItem(schluessel);
@@ -19,11 +20,13 @@ export function erstelleSpeicher(store, kindId = 'axolotl') {
     if (roh) {
       const g = JSON.parse(roh);
       const faecher = Array.isArray(g.faecher) ? nurBekannte(g.faecher) : [];
+      const buchstaben = Array.isArray(g.buchstaben) ? nurBekannteBuchstaben(g.buchstaben) : [];
       d = {
         sterne: Number.isFinite(g.sterne) ? g.sterne : 0,
         name: typeof g.name === 'string' ? g.name : '',
         reihen: Array.isArray(g.reihen) ? g.reihen : d.reihen,
         faecher: faecher.length ? faecher : d.faecher,
+        buchstaben: buchstaben.length ? buchstaben : d.buchstaben,
       };
     }
   } catch { d = standard(); }
@@ -39,6 +42,8 @@ export function erstelleSpeicher(store, kindId = 'axolotl') {
     setReihen(r) { d.reihen = r.filter(x => MALREIHEN.reihen.includes(x)); sichern(); },
     faecher: () => [...d.faecher],
     setFaecher(liste) { const f = nurBekannte(liste); if (f.length) { d.faecher = f; sichern(); } },
+    buchstaben: () => [...d.buchstaben],
+    setBuchstaben(liste) { const b = nurBekannteBuchstaben(liste); if (b.length) { d.buchstaben = b; sichern(); } },
     reset() { d.sterne = 0; sichern(); },
   };
 }

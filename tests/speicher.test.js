@@ -104,3 +104,12 @@ test('gespeicherte unbekannte Fächer werden ignoriert', () => {
   f.setItem('lernapp-kind-frosch', JSON.stringify({ faecher: ['weg', 'zahlen'] }));
   assert.deepEqual(erstelleSpeicher(f, 'frosch').faecher(), ['zahlen']);
 });
+test('Buchstaben-Auswahl: Standard alle, pro Kind, unbekannte/leer ignoriert', () => {
+  const f = fake();
+  assert.equal(erstelleSpeicher(f, 'frosch').buchstaben().join(''), 'TKMPUEDIALO');
+  erstelleSpeicher(f, 'frosch').setBuchstaben(['O', 'X', 'K']);
+  assert.deepEqual(erstelleSpeicher(f, 'frosch').buchstaben(), ['K', 'O']);
+  erstelleSpeicher(f, 'frosch').setBuchstaben([]);
+  assert.deepEqual(erstelleSpeicher(f, 'frosch').buchstaben(), ['K', 'O']);
+  assert.equal(erstelleSpeicher(f, 'axolotl').buchstaben().length, 11);
+});
