@@ -169,13 +169,22 @@ dialog::backdrop { background: #0006; }
 .rakete.fliegt { animation: rakete-fliegt 1.2s ease-in forwards; position: relative; z-index: 5; }
 @keyframes rakete-fliegt { 0% { transform: translateY(0); } 20% { transform: translateY(6px) scale(1.05); } 100% { transform: translateY(-110vh) scale(1.3); } }
 @media (prefers-reduced-motion: reduce) { .rakete.fliegt { animation-duration: .3s; } }
-.frosch-kopf:has(.aepfel-feld, .wuerfel-plus, .nachbar-reihe) { padding-top: 56px; } /* breiter Inhalt: unter den 🔊-Knopf */
+.frosch-kopf:has(.aepfel-feld, .wuerfel-plus, .nachbar-reihe, .verliebt) { padding-top: 56px; } /* breiter Inhalt: unter den 🔊-Knopf */
 .nachbar-reihe { display: flex; gap: 10px; }
 .nachbar-reihe .kasten { width: 84px; height: 84px; display: grid; place-items: center; font-size: 48px; background: #fff; border: 4px solid var(--zahlen-rand); border-radius: 16px; color: var(--text); }
 .nachbar-reihe .kasten:nth-child(2) { background: var(--zahlen); color: var(--zahlen-text); }
 .kasten.luecke { border-style: dashed; animation: luecke-blinkt 1.2s infinite; }
 @keyframes luecke-blinkt { 50% { background: var(--sonne); } }
 @media (prefers-reduced-motion: reduce) { .kasten.luecke { animation: none; background: var(--sonne); } }
+.verliebt { display: flex; align-items: center; gap: 14px; }
+.herz-zahl { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
+.herz-zahl img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.herz-zahl b { position: relative; font-size: 40px; color: #fff; margin-top: -8px; }
+.zehnerfelder { display: flex; flex-direction: column; gap: 8px; }
+.zehnerfeld { display: grid; grid-template-columns: repeat(5, 30px); gap: 4px; padding: 5px; background: #fff; border: 3px solid var(--zahlen-rand); border-radius: 10px; }
+.zehnerfeld i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #B0BEC5; box-sizing: border-box; }
+.zehnerfeld i.voll { background: #E53935; border-color: #B71C1C; }
+.zehnerfeld i.partner { background: #42A5F5; border-color: #1565C0; }
 .wuerfel-plus { display: flex; align-items: center; gap: 10px; }
 .wuerfel-plus .wuerfel { width: 110px; }
 .wuerfel-plus b { font-size: 56px; color: var(--zahlen-text); }
