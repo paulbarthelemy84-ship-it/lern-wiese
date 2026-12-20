@@ -185,6 +185,16 @@ dialog::backdrop { background: #0006; }
 .zehnerfeld i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #B0BEC5; box-sizing: border-box; }
 .zehnerfeld i.voll { background: #E53935; border-color: #B71C1C; }
 .zehnerfeld i.partner { background: #42A5F5; border-color: #1565C0; }
+.zahlenhaus { display: flex; flex-direction: column; align-items: center; width: 240px; }
+.zahlenhaus .dach { width: 240px; height: 64px; background: #EF5350; clip-path: polygon(50% 0, 100% 100%, 0 100%); display: grid; place-items: end center; padding-bottom: 6px; box-sizing: border-box; }
+.zahlenhaus .dach b { font-size: 34px; color: #fff; }
+.zahlenhaus .stock { display: grid; grid-template-columns: 1fr 1fr; width: 200px; background: #FFF8E1; border: 3px solid #8D6E63; border-top: 0; }
+.zahlenhaus .stock:nth-child(2) { border-top: 3px solid #8D6E63; }
+.zahlenhaus .fenster { height: 46px; display: grid; place-items: center; font-size: 30px; color: var(--text); }
+.zahlenhaus .fenster + .fenster { border-left: 3px solid #8D6E63; }
+.zahlenhaus .fenster.luecke { background: #fff; outline: 3px dashed var(--zahlen-rand); outline-offset: -6px; animation: luecke-blinkt 1.2s infinite; }
+.zahlenhaus .stock.spaeter { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .zahlenhaus .fenster.luecke { animation: none; background: var(--sonne); } }
 .wuerfel-plus { display: flex; align-items: center; gap: 10px; }
 .wuerfel-plus .wuerfel { width: 110px; }
 .wuerfel-plus b { font-size: 56px; color: var(--zahlen-text); }

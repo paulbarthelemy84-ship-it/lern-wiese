@@ -19,3 +19,4 @@ import './zweier-huepfer.js';
 import './zehner-huepfer.js';
 import './nachbarzahlen.js';
 import './verliebte-zahlen.js';
+import './zahlenhaus.js';

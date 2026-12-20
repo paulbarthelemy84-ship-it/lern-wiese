@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M10 40 L50 8 L90 40 Z" fill="#EF5350" stroke="#C62828" stroke-width="4" stroke-linejoin="round"/>
+  <text x="50" y="34" font-family="Andika, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+  <rect x="18" y="40" width="64" height="54" fill="#FFF8E1" stroke="#8D6E63" stroke-width="4"/>
+  <line x1="50" y1="40" x2="50" y2="94" stroke="#8D6E63" stroke-width="3"/>
+  <line x1="18" y1="58" x2="82" y2="58" stroke="#8D6E63" stroke-width="3"/>
+  <line x1="18" y1="76" x2="82" y2="76" stroke="#8D6E63" stroke-width="3"/>
+</svg>
