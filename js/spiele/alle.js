@@ -15,3 +15,4 @@ import './wie-viele.js';
 import './plus-wuerfel.js';
 import './zahlen-huepfer.js';
 import './raketenstart.js';
+import './zweier-huepfer.js';

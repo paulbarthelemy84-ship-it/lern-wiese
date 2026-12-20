@@ -161,6 +161,8 @@ dialog::backdrop { background: #0006; }
 .karte .front .wuerfel { width: 78%; border-width: 2px; }
 .frosch-kopf .wuerfel { width: 130px; }
 .frosch-kopf .rakete { width: 88px; height: 88px; }
+.frosch-kopf .zweier-bild { width: 110px; height: 110px; }
+.zweier-wahl .antwort { min-height: 110px; font-size: 56px; }
 .rakete.wackelt { animation: rakete-wackelt .35s; }
 @keyframes rakete-wackelt { 25% { transform: translateX(-4px) rotate(-4deg); } 75% { transform: translateX(4px) rotate(4deg); } }
 .rakete.fliegt { animation: rakete-fliegt 1.2s ease-in forwards; position: relative; z-index: 5; }
