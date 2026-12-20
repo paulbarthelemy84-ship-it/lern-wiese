@@ -316,6 +316,7 @@ function zahnradEinrichten() {
     ks.setFaecher(entwurf);
     ks.setBuchstaben(entwurfBuchstaben);
     if (kind?.id === bearbeitet) waehleKind(bearbeitet);
+    ton.stopp();
     $('#eltern').close();
     zeige();
   };
@@ -324,7 +325,13 @@ function zahnradEinrichten() {
     erstelleSpeicher(undefined, bearbeitet).reset();
     if (kind?.id === bearbeitet) waehleKind(bearbeitet);
   };
-  $('#eltern-schliessen').onclick = () => $('#eltern').close();
+  $('#eltern-schliessen').onclick = () => { ton.stopp(); $('#eltern').close(); };
+  $('#eltern-ton').onclick = () => {
+    const aufnahme = BUCHSTABEN.find(x => ton.hatLaut(x.b));
+    ton.sage(['Hallo! So laut bin ich gerade. Drücke jetzt die Tasten am Handy, bis es angenehm ist. Eins, zwei, drei, vier, fünf.',
+      ...(aufnahme ? [{ laut: aufnahme.b }] : [])]);
+  };
+  $('#eltern').addEventListener('close', () => ton.stopp());
   $('#eltern-laute').onclick = () => { zeichneLaute(); $('#laute').showModal(); };
   $('#laute-fertig').onclick = () => $('#laute').close();
   $('#laute').addEventListener('close', () => { aufnahme?.stopp(); ton.stopp(); zeige(); });

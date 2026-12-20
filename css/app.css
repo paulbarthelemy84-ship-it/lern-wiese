@@ -123,6 +123,7 @@ dialog::backdrop { background: #0006; }
 #eltern-faecher { margin-bottom: 16px; gap: 8px; }
 #eltern-faecher .haken { font-size: 18px; min-height: 44px; padding: 0 12px; }
 .eltern-titel { text-align: left; margin: 0 0 6px; }
+.eltern-hinweis { text-align: left; font-size: 15px; margin: 6px 0 12px; }
 #eltern-buchstaben { gap: 6px; margin-bottom: 10px; }
 #eltern-buchstaben .haken { min-width: 54px; min-height: 44px; font-size: 20px; padding: 0 8px; }
 #eltern-buchstaben-bereich { margin-bottom: 16px; }
