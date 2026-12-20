@@ -64,12 +64,15 @@ registriere({
         });
         return;
       }
+      let gewaehlt = false;
       aufraeumen = folgeHuepfer(container, ctx, {
         ...gemeinsam,
         folge: z => zweierFolge(z, richtung, bis),
-        ansage: ['Tippe die Zahl, bei der du anfängst.'],
+        // nach der Startwahl wiederholt 🔊 die neue Aufgabe statt „Tippe die Zahl …“
+        ansage: () => (gewaehlt ? [`Zähle in Zweierschritten ${vor ? 'vorwärts' : 'rückwärts'} weiter.`] : ['Tippe die Zahl, bei der du anfängst.']),
         vorher(z) {
           if (zweierFolge(z, richtung, bis).length >= ZWEIER_MIN) {
+            gewaehlt = true;
             sage([zahlWort(z), `Jetzt in Zweierschritten ${vor ? 'vorwärts' : 'rückwärts'}.`]);
             return true;
           }

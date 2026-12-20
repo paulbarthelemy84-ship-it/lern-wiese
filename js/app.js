@@ -328,8 +328,7 @@ function zahnradEinrichten() {
   $('#eltern-schliessen').onclick = () => { ton.stopp(); $('#eltern').close(); };
   $('#eltern-ton').onclick = () => {
     const aufnahme = BUCHSTABEN.find(x => ton.hatLaut(x.b));
-    ton.sage(['Hallo! So laut bin ich gerade. Drücke jetzt die Tasten am Handy, bis es angenehm ist. Eins, zwei, drei, vier, fünf.',
-      ...(aufnahme ? [{ laut: aufnahme.b }] : [])]);
+    ton.sage(ton.tonTestTeile(aufnahme?.b));
   };
   $('#eltern').addEventListener('close', () => ton.stopp());
   $('#eltern-laute').onclick = () => { zeichneLaute(); $('#laute').showModal(); };

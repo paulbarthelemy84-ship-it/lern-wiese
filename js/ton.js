@@ -103,6 +103,15 @@ export async function sage(teile) {
   }
 }
 
+/** Ansage für „Ton testen“ im Elternbereich: kurze Teile (jeder unter dem 6-s-Limit von sprich), danach eine Aufnahme. */
+export const tonTestTeile = laut => [
+  'Hallo! So laut bin ich gerade.',
+  'Drücke jetzt die Tasten am Handy,',
+  'bis es angenehm ist.',
+  'Eins, zwei, drei, vier, fünf.',
+  ...(laut ? [{ laut }] : []),
+];
+
 /** Sofort still. */
 export function stopp() {
   lauf++;

@@ -9,7 +9,7 @@ import { sage } from '../ton.js';
  * opt:
  *   steine       Zahlen auf dem Teich (werden gemischt, Leerplätze füllen die letzte Reihe)
  *   folge        Zahlen in Tipp-Reihenfolge – oder Funktion start => Zahlen, wenn der Start erst gewählt wird
- *   ansage       Teile für sage() am Rundenbeginn (auch hinter dem 🔊-Knopf)
+ *   ansage       Teile für sage() am Rundenbeginn (auch hinter dem 🔊-Knopf) – oder Funktion, die sie liefert
  *   kopfInhalt   HTML im Kopf (z. B. Rakete)
  *   start        Zahl, die schon erledigt ist (Stein grün, Biene dort)
  *   vorher(z)    nur bei folge als Funktion: erster Tipp wählt den Start; true = angenommen
@@ -32,9 +32,10 @@ export function folgeHuepfer(container, ctx, opt) {
 
     const teich = document.createElement('div');
     teich.className = 'teich' + (spalten === 4 ? ' vier' : '');
-    const kopf = froschKopf(opt.ansage, opt.kopfInhalt || '');
+    const ansage = () => (typeof opt.ansage === 'function' ? opt.ansage() : opt.ansage);
+    const kopf = froschKopf(ansage, opt.kopfInhalt || '');
     container.replaceChildren(kopf, teich);
-    sage(opt.ansage);
+    sage(ansage());
 
     const biene = document.createElement('img');
     biene.src = 'bilder/summi.svg'; biene.alt = ''; biene.className = 'hupf-biene summi';

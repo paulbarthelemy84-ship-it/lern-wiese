@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { stimmeWaehlen, stimmeFuer, mitZeitlimit, sage, hatLaut, stopp } from '../js/ton.js';
+import { stimmeWaehlen, stimmeFuer, mitZeitlimit, sage, hatLaut, stopp, tonTestTeile } from '../js/ton.js';
 
 test('stimmeWaehlen bevorzugt de-AT, dann de-DE, dann de', () => {
   assert.equal(stimmeWaehlen([{ lang: 'en-US' }, { lang: 'de-DE' }, { lang: 'de-AT' }]).lang, 'de-AT');
@@ -25,4 +25,13 @@ test('mitZeitlimit: hängendes Laden blockiert nicht', async () => {
   await mitZeitlimit(new Promise(() => {}), 50);
   assert.ok(Date.now() - start < 1000);
   assert.equal(await mitZeitlimit(Promise.resolve(7), 1000), 7);
+});
+
+test('Ton testen: jeder gesprochene Teil kurz genug für das 6-s-Zeitlimit, Aufnahme am Ende', () => {
+  const teile = tonTestTeile('M');
+  const texte = teile.filter(t => typeof t === 'string');
+  assert.ok(texte.length >= 3);
+  for (const t of texte) assert.ok(t.split(/\s+/).length <= 10, t);
+  assert.deepEqual(teile.at(-1), { laut: 'M' });
+  assert.ok(tonTestTeile(null).every(t => typeof t === 'string'));
 });
