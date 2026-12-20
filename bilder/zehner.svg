@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M8 66 C5 50 22 41 38 42 C56 43 66 52 63 66 C61 79 45 84 33 83 C17 82 10 77 8 66Z" fill="#CFD8DC" stroke="#78909C" stroke-width="4"/>
+  <text x="36" y="74" font-family="Andika, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#3E2723">10</text>
+  <path d="M30 34 C42 6 72 4 86 28" fill="none" stroke="#42A5F5" stroke-width="6" stroke-linecap="round"/>
+  <path d="M74 26 L88 32 L90 16" fill="none" stroke="#42A5F5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
