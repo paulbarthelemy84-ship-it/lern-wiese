@@ -8,6 +8,7 @@
 import { WORTLISTEN, SILBEN, MALREIHEN, KINDER, BUCHSTABEN } from '../inhalte.js';
 import * as ton from './ton.js';
 import { erstelleSpeicher } from './speicher.js';
+import { zahlWort } from './zahlen.js';
 import { erstelleBelohnung } from './belohnung.js';
 import { spieleFuer, themenFuer, spielMitId } from './spiele/registry.js';
 import './spiele/alle.js';
@@ -110,6 +111,7 @@ function fach(main, fachId) {
       el('p', { text: 'Kommt bald!' })));
     return;
   }
+  if (fachId === 'zahlen') main.append(zahlenAuswahl());
   main.append(el('div', { class: 'kacheln' },
     ...themen.map(t => {
       const spiele = spieleFuer(fachId, t);
@@ -121,6 +123,19 @@ function fach(main, fachId) {
           location.hash = direkt ? `#/spiel/${direkt.id}` : `#/${fachId}/${encodeURIComponent(t)}`;
         } });
     })));
+}
+
+/** Zahlen-Bereich: bis 10 oder bis 20 – gilt für alle Zahlen-Spiele dieses Kindes. */
+function zahlenAuswahl() {
+  const knoepfe = el('div', { class: 'reihe-knoepfe' });
+  const zeichne = () => { for (const k of knoepfe.children) k.setAttribute('aria-pressed', String(Number(k.dataset.bis) === speicher.zahlenBis())); };
+  for (const n of [10, 20]) {
+    const k = el('button', { class: 'haken zahlen-bis', 'data-bis': String(n), 'aria-label': `bis ${n}`, text: String(n) });
+    k.onclick = () => { speicher.setZahlenBis(n); zeichne(); ton.sage([`bis ${zahlWort(n)}`]); };
+    knoepfe.append(k);
+  }
+  zeichne();
+  return el('div', { class: 'reihen' }, el('p', { text: 'Bis wohin?' }), knoepfe);
 }
 
 function reihenAuswahl(onchange) {
@@ -176,6 +191,7 @@ function spiel(main, id) {
     inhalte: { WORTLISTEN, SILBEN, MALREIHEN, BUCHSTABEN },
     speicher,
     reihen: speicher.reihen(),
+    bis: speicher.zahlenBis(),
     belohnung,
     zurueck: () => { location.hash = themaHash; },
   }) || null;

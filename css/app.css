@@ -166,6 +166,9 @@ dialog::backdrop { background: #0006; }
 .wuerfel-plus b { font-size: 56px; color: var(--zahlen-text); }
 .aepfel-feld { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; justify-content: center; }
 .aepfel-feld img { width: 48px; height: 48px; }
+.aepfel-feld.viele { grid-template-columns: repeat(5, 36px); gap: 4px; }
+.aepfel-feld.viele img { width: 36px; height: 36px; }
+.haken.zahlen-bis { font-size: 30px; min-width: 96px; min-height: 60px; }
 .laute-hinweis { color: #B71C1C; text-align: left; }
 #laute-liste { max-height: 60vh; overflow: auto; margin-bottom: 12px; }
 dialog label { display: block; text-align: left; margin: 10px 0 16px; }

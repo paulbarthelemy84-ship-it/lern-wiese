@@ -1,4 +1,4 @@
-// Zahlen (Frosch): Wie viele? – Würfelbild (1–6) oder Äpfel (1–10) zählen, eine von 3 Zahlen antippen.
+// Zahlen (Frosch): Wie viele? – Würfelbild (1–6) oder Äpfel (bis 10 oder 20) zählen, eine von 3 Zahlen antippen.
 import { registriere } from './registry.js';
 import { antwortSpiel } from './antwort-spiel.js';
 import { froschKopf, froschCtx } from './frosch-kopf.js';
@@ -7,7 +7,7 @@ import { zahlWort, zahlOptionen, wieVieleAufgaben } from '../zahlen.js';
 import { sage } from '../ton.js';
 
 const ANSAGE = ['Wie viele sind es?'];
-const aepfel = n => `<span class="aepfel-feld" role="img" aria-label="${n} Äpfel">${'<img src="bilder/apfel.svg" alt="">'.repeat(n)}</span>`;
+const aepfel = n => `<span class="aepfel-feld${n > 10 ? ' viele' : ''}" role="img" aria-label="${n} Äpfel">${'<img src="bilder/apfel.svg" alt="">'.repeat(n)}</span>`;
 
 registriere({
   id: 'wie-viele',
@@ -18,12 +18,12 @@ registriere({
   start(container, ctxEltern) {
     const ctx = froschCtx(ctxEltern);
     return antwortSpiel(container, ctx, {
-      aufgaben: () => wieVieleAufgaben(8),
+      aufgaben: () => wieVieleAufgaben(8, Math.random, ctx.bis),
       zeigeAufgabe(x, flaeche) {
         flaeche.append(froschKopf(ANSAGE, x.art === 'wuerfel' ? wuerfelHtml(x.n) : aepfel(x.n)));
         sage(ANSAGE);
         return {
-          optionen: zahlOptionen(x.n, { max: x.art === 'wuerfel' ? 6 : 10 }).map(n => ({ wert: n, label: String(n) })),
+          optionen: zahlOptionen(x.n, { max: x.art === 'wuerfel' ? 6 : ctx.bis }).map(n => ({ wert: n, label: String(n) })),
           richtig: x.n,
           loesung: '',
         };
