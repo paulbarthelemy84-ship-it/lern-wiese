@@ -5,7 +5,9 @@ const WOERTER = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieb
   'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn', 'zwanzig'];
 
 /** Zahl als gesprochenes Wort („drei“) – sicherer für die Sprachausgabe als die Ziffer. */
-export const zahlWort = n => WOERTER[n] ?? String(n);
+const ZEHNER = { 30: 'dreißig', 40: 'vierzig', 50: 'fünfzig', 60: 'sechzig', 70: 'siebzig', 80: 'achtzig', 90: 'neunzig', 100: 'hundert' };
+
+export const zahlWort = n => WOERTER[n] ?? ZEHNER[n] ?? String(n);
 
 /**
  * 3 verschiedene Zahlen von min bis max, darunter das Ziel, gemischt. Die falschen liegen nah am Ziel
@@ -50,6 +52,43 @@ export function zweierFolge(start, richtung, bis) {
   for (let n = start; n >= 1 && n <= bis; n += schritt) aus.push(n);
   return aus;
 }
+
+/** 10er-Hüpfer: bei „bis 10“ 10–50, bei „bis 20“ 10–100. */
+export const zehnerFolge = bis => Array.from({ length: bis === 20 ? 10 : 5 }, (_, i) => (i + 1) * 10);
+
+/** Zufallszahlen von–bis, nie dieselbe direkt hintereinander. */
+function ohneWiederholung(anzahl, von, bis, rnd) {
+  const aus = [];
+  while (aus.length < anzahl) {
+    const n = von + Math.floor(rnd() * (bis - von + 1));
+    if (aus.at(-1) === n && bis > von) continue;
+    aus.push(n);
+  }
+  return aus;
+}
+
+/** Nachbarzahlen: Zahl 1 bis bis−1, gefragt ist der Vorgänger oder der Nachfolger. */
+export function nachbarAufgaben(anzahl, rnd = Math.random, bis = 10) {
+  return ohneWiederholung(anzahl, 1, bis - 1, rnd).map(n => {
+    const richtung = rnd() < 0.5 ? 'vor' : 'nach';
+    return { n, richtung, ziel: richtung === 'vor' ? n - 1 : n + 1 };
+  });
+}
+
+/** Verliebte Zahlen: n und partner ergeben zusammen bis (10 oder 20). */
+export function verliebtAufgaben(anzahl, rnd = Math.random, bis = 10) {
+  return ohneWiederholung(anzahl, 1, bis - 1, rnd).map(n => ({ n, partner: bis - n }));
+}
+
+/** Zahlenhaus mit 0: alle Zerlegungen von dach (höchstens maxStock, zufällig gewählt), aufsteigend nach links. */
+export function zahlenhaus(dach, rnd = Math.random, maxStock = 6) {
+  const alle = Array.from({ length: dach + 1 }, (_, i) => i);
+  const links = mische(alle, rnd).slice(0, maxStock).sort((a, b) => a - b);
+  return { dach, stockwerke: links.map(l => ({ links: l, rechts: dach - l, luecke: rnd() < 0.5 ? 'links' : 'rechts' })) };
+}
+
+/** Dachzahl fürs Zahlenhaus: 3 bis bis. */
+export const zahlenhausDach = (rnd = Math.random, bis = 10) => 3 + Math.floor(rnd() * (bis - 2));
 
 /** Punkte im 3×3-Raster [spalte, zeile], klassische Würfel-Anordnung. */
 export const WUERFEL_PUNKTE = {

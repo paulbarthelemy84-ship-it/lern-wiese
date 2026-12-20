@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { zahlWort, zahlOptionen, wieVieleAufgaben, plusAufgaben, WUERFEL_PUNKTE, raketenFolge, zweierFolge, ZWEIER_MIN } from '../js/zahlen.js';
+import { zahlWort, zahlOptionen, wieVieleAufgaben, plusAufgaben, WUERFEL_PUNKTE, raketenFolge, zweierFolge, ZWEIER_MIN, zehnerFolge, nachbarAufgaben, verliebtAufgaben, zahlenhaus, zahlenhausDach } from '../js/zahlen.js';
 
 test('zahlWort: eins bis zehn', () => {
   assert.deepEqual([1, 2, 3, 7, 10].map(zahlWort), ['eins', 'zwei', 'drei', 'sieben', 'zehn']);
@@ -90,4 +90,72 @@ test('zweierFolge: vorwärts bis höchstens bis, rückwärts bis mindestens 1', 
   assert.deepEqual(zweierFolge(19, 'vor', 20), [19]);
   assert.deepEqual(zweierFolge(2, 'zurueck', 20), [2]);
   assert.equal(ZWEIER_MIN, 3);
+});
+
+test('zahlWort: Zehner bis hundert', () => {
+  assert.equal(zahlWort(30), 'dreißig');
+  assert.equal(zahlWort(50), 'fünfzig');
+  assert.equal(zahlWort(100), 'hundert');
+});
+test('zehnerFolge: bis 10 → bis 50, bis 20 → bis 100', () => {
+  assert.deepEqual(zehnerFolge(10), [10, 20, 30, 40, 50]);
+  assert.deepEqual(zehnerFolge(20), [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]);
+});
+test('nachbarAufgaben: Bereich, Ziel passt zur Richtung, Ränder kommen vor, keine Wiederholung', () => {
+  const a = nachbarAufgaben(2000, Math.random, 20);
+  const richtungen = new Set();
+  let vorEins = false, nachNeunzehn = false;
+  a.forEach((x, i) => {
+    assert.ok(x.n >= 1 && x.n <= 19);
+    assert.equal(x.ziel, x.richtung === 'vor' ? x.n - 1 : x.n + 1);
+    assert.ok(x.ziel >= 0 && x.ziel <= 20);
+    richtungen.add(x.richtung);
+    if (x.n === 1 && x.richtung === 'vor') vorEins = true;
+    if (x.n === 19 && x.richtung === 'nach') nachNeunzehn = true;
+    if (i) assert.notEqual(x.n, a[i - 1].n);
+  });
+  assert.equal(richtungen.size, 2);
+  assert.ok(vorEins && nachNeunzehn);
+  assert.ok(nachbarAufgaben(500).every(x => x.ziel <= 10));
+});
+test('verliebtAufgaben: Partner ergänzt auf bis, keine Wiederholung', () => {
+  for (const bis of [10, 20]) {
+    const a = verliebtAufgaben(1000, Math.random, bis);
+    a.forEach((x, i) => {
+      assert.ok(x.n >= 1 && x.n <= bis - 1);
+      assert.equal(x.n + x.partner, bis);
+      if (i) assert.notEqual(x.n, a[i - 1].n);
+    });
+  }
+  assert.ok(verliebtAufgaben(200).every(x => x.n + x.partner === 10));
+});
+test('zahlenhaus(3): alle 4 Stockwerke mit 0, Summen stimmen', () => {
+  const h = zahlenhaus(3);
+  assert.equal(h.dach, 3);
+  assert.deepEqual(h.stockwerke.map(s => s.links), [0, 1, 2, 3]);
+  for (const s of h.stockwerke) {
+    assert.equal(s.links + s.rechts, 3);
+    assert.ok(['links', 'rechts'].includes(s.luecke));
+  }
+});
+test('zahlenhaus(20): höchstens 6 Stockwerke, aufsteigend, ohne doppelte', () => {
+  for (let k = 0; k < 50; k++) {
+    const h = zahlenhaus(20);
+    const l = h.stockwerke.map(s => s.links);
+    assert.equal(l.length, 6);
+    assert.equal(new Set(l).size, 6);
+    assert.deepEqual(l, [...l].sort((x, y) => x - y));
+    assert.ok(h.stockwerke.every(s => s.links + s.rechts === 20 && s.links >= 0));
+  }
+});
+test('zahlenhausDach: 3 bis bis', () => {
+  const d = Array.from({ length: 1000 }, () => zahlenhausDach(Math.random, 10));
+  assert.ok(d.every(x => Number.isInteger(x) && x >= 3 && x <= 10));
+  assert.ok(d.includes(3) && d.includes(10));
+  assert.equal(Math.max(...Array.from({ length: 1000 }, () => zahlenhausDach(Math.random, 20))), 20);
+});
+test('zahlOptionen mit min 0: 0 möglich, nie negativ', () => {
+  const o = zahlOptionen(0, { min: 0, max: 20 });
+  assert.ok(o.includes(0));
+  assert.ok(o.every(x => x >= 0));
 });
