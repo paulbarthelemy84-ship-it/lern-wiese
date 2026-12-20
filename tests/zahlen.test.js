@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { zahlWort, zahlOptionen, wieVieleAufgaben, plusAufgaben, WUERFEL_PUNKTE } from '../js/zahlen.js';
+import { zahlWort, zahlOptionen, wieVieleAufgaben, plusAufgaben, WUERFEL_PUNKTE, raketenFolge, zweierFolge, ZWEIER_MIN } from '../js/zahlen.js';
 
 test('zahlWort: eins bis zehn', () => {
   assert.deepEqual([1, 2, 3, 7, 10].map(zahlWort), ['eins', 'zwei', 'drei', 'sieben', 'zehn']);
@@ -45,4 +45,49 @@ test('wieVieleAufgaben: jede Zahl 1–10 etwa gleich oft', () => {
   const zaehler = Array(11).fill(0);
   for (const x of wieVieleAufgaben(4000)) zaehler[x.n]++;
   for (let n = 1; n <= 10; n++) assert.ok(zaehler[n] > 300, `${n}: ${zaehler[n]}`); // gleichmäßig wären ~400
+});
+
+test('zahlWort: null und bis zwanzig', () => {
+  assert.equal(zahlWort(0), 'null');
+  assert.equal(zahlWort(12), 'zwölf');
+  assert.equal(zahlWort(17), 'siebzehn');
+  assert.equal(zahlWort(20), 'zwanzig');
+});
+test('wieVieleAufgaben bis 20: Bereich, Verteilung, Würfel nur bis 6, keine Wiederholung', () => {
+  const a = wieVieleAufgaben(4000, Math.random, 20);
+  const zaehl = new Map();
+  a.forEach((x, i) => {
+    assert.ok(x.n >= 1 && x.n <= 20);
+    if (x.art === 'wuerfel') assert.ok(x.n <= 6);
+    if (i) assert.notEqual(x.n, a[i - 1].n);
+    zaehl.set(x.n, (zaehl.get(x.n) || 0) + 1);
+  });
+  for (let n = 1; n <= 20; n++) assert.ok(zaehl.get(n) > 120, `n=${n}`);
+});
+test('wieVieleAufgaben Standard bleibt bis 10', () => {
+  assert.equal(Math.max(...wieVieleAufgaben(500).map(x => x.n)), 10);
+});
+test('plusAufgaben bis 20: alle 36 Würfelpaare, Ergebnis bis 12', () => {
+  const a = plusAufgaben(100, Math.random, 20);
+  assert.equal(a.length, 36);
+  assert.equal(Math.max(...a.map(x => x.ergebnis)), 12);
+  assert.ok(a.every(x => x.a >= 1 && x.a <= 6 && x.b >= 1 && x.b <= 6 && x.ergebnis === x.a + x.b));
+  assert.equal(new Set(a.map(x => `${x.a}+${x.b}`)).size, 36);
+  assert.equal(Math.max(...plusAufgaben(100).map(x => x.ergebnis)), 10);
+});
+test('raketenFolge: von bis herunter auf null', () => {
+  assert.deepEqual(raketenFolge(10), [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]);
+  assert.equal(raketenFolge(20).length, 21);
+  assert.equal(raketenFolge(20)[0], 20);
+});
+test('zweierFolge: vorwärts bis höchstens bis, rückwärts bis mindestens 1', () => {
+  assert.deepEqual(zweierFolge(1, 'vor', 10), [1, 3, 5, 7, 9]);
+  const z = zweierFolge(2, 'vor', 20);
+  assert.equal(z.length, 10);
+  assert.equal(z.at(-1), 20);
+  assert.deepEqual(zweierFolge(10, 'zurueck', 10), [10, 8, 6, 4, 2]);
+  assert.deepEqual(zweierFolge(9, 'zurueck', 10), [9, 7, 5, 3, 1]);
+  assert.deepEqual(zweierFolge(19, 'vor', 20), [19]);
+  assert.deepEqual(zweierFolge(2, 'zurueck', 20), [2]);
+  assert.equal(ZWEIER_MIN, 3);
 });

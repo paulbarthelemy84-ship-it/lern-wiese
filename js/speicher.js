@@ -12,7 +12,7 @@ export function erstelleSpeicher(store, kindId = 'axolotl') {
   if (store === undefined) { try { store = globalThis.localStorage; } catch { store = null; } }
   const kind = KINDER.find(k => k.id === kindId) || KINDER[0];
   const schluessel = `lernapp-kind-${kind.id}`;
-  const standard = () => ({ sterne: 0, name: '', reihen: [...MALREIHEN.standard], faecher: [...kind.faecher], buchstaben: BUCHSTABEN.map(x => x.b) });
+  const standard = () => ({ sterne: 0, name: '', reihen: [...MALREIHEN.standard], faecher: [...kind.faecher], buchstaben: BUCHSTABEN.map(x => x.b), zahlenBis: 10 });
   let d = standard();
   try {
     let roh = store?.getItem(schluessel);
@@ -27,6 +27,7 @@ export function erstelleSpeicher(store, kindId = 'axolotl') {
         reihen: Array.isArray(g.reihen) ? g.reihen : d.reihen,
         faecher: faecher.length ? faecher : d.faecher,
         buchstaben: buchstaben.length ? buchstaben : d.buchstaben,
+        zahlenBis: g.zahlenBis === 20 ? 20 : 10,
       };
     }
   } catch { d = standard(); }
@@ -44,6 +45,8 @@ export function erstelleSpeicher(store, kindId = 'axolotl') {
     setFaecher(liste) { const f = nurBekannte(liste); if (f.length) { d.faecher = f; sichern(); } },
     buchstaben: () => [...d.buchstaben],
     setBuchstaben(liste) { const b = nurBekannteBuchstaben(liste); if (b.length) { d.buchstaben = b; sichern(); } },
+    zahlenBis: () => d.zahlenBis,
+    setZahlenBis(n) { if (n === 10 || n === 20) { d.zahlenBis = n; sichern(); } },
     reset() { d.sterne = 0; sichern(); },
   };
 }

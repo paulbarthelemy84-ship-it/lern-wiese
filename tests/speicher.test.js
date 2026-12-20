@@ -113,3 +113,20 @@ test('Buchstaben-Auswahl: Standard alle, pro Kind, unbekannte/leer ignoriert', (
   assert.deepEqual(erstelleSpeicher(f, 'frosch').buchstaben(), ['K', 'O']);
   assert.equal(erstelleSpeicher(f, 'axolotl').buchstaben().length, 11);
 });
+
+test('zahlenBis: Standard 10, 20 bleibt erhalten, ungültige Werte ignoriert', () => {
+  const f = fake();
+  assert.equal(erstelleSpeicher(f, 'frosch').zahlenBis(), 10);
+  erstelleSpeicher(f, 'frosch').setZahlenBis(20);
+  assert.equal(erstelleSpeicher(f, 'frosch').zahlenBis(), 20);
+  const s = erstelleSpeicher(f, 'frosch');
+  s.setZahlenBis(15);
+  assert.equal(s.zahlenBis(), 20);
+});
+test('zahlenBis: kaputter gespeicherter Wert → 10', () => {
+  for (const w of ['"20"', '15']) {
+    const f = fake();
+    f.setItem('lernapp-kind-frosch', `{"zahlenBis":${w}}`);
+    assert.equal(erstelleSpeicher(f, 'frosch').zahlenBis(), 10);
+  }
+});
