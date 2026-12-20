@@ -169,7 +169,13 @@ dialog::backdrop { background: #0006; }
 .rakete.fliegt { animation: rakete-fliegt 1.2s ease-in forwards; position: relative; z-index: 5; }
 @keyframes rakete-fliegt { 0% { transform: translateY(0); } 20% { transform: translateY(6px) scale(1.05); } 100% { transform: translateY(-110vh) scale(1.3); } }
 @media (prefers-reduced-motion: reduce) { .rakete.fliegt { animation-duration: .3s; } }
-.frosch-kopf:has(.aepfel-feld, .wuerfel-plus) { padding-top: 56px; } /* breiter Inhalt: unter den 🔊-Knopf */
+.frosch-kopf:has(.aepfel-feld, .wuerfel-plus, .nachbar-reihe) { padding-top: 56px; } /* breiter Inhalt: unter den 🔊-Knopf */
+.nachbar-reihe { display: flex; gap: 10px; }
+.nachbar-reihe .kasten { width: 84px; height: 84px; display: grid; place-items: center; font-size: 48px; background: #fff; border: 4px solid var(--zahlen-rand); border-radius: 16px; color: var(--text); }
+.nachbar-reihe .kasten:nth-child(2) { background: var(--zahlen); color: var(--zahlen-text); }
+.kasten.luecke { border-style: dashed; animation: luecke-blinkt 1.2s infinite; }
+@keyframes luecke-blinkt { 50% { background: var(--sonne); } }
+@media (prefers-reduced-motion: reduce) { .kasten.luecke { animation: none; background: var(--sonne); } }
 .wuerfel-plus { display: flex; align-items: center; gap: 10px; }
 .wuerfel-plus .wuerfel { width: 110px; }
 .wuerfel-plus b { font-size: 56px; color: var(--zahlen-text); }

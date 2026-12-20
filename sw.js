@@ -9,10 +9,10 @@ const DATEIEN = [
   'js/spiele/woerter-memory.js', 'js/spiele/mengen.js', 'js/spiele/huepfer.js', 'js/spiele/teller.js',
   'js/spiele/mal-memory.js', 'js/spiele/mal-memory-paare.js', 'js/spiele/antwort-spiel.js', 'js/spiele/haende.js', 'js/spiele/punktefeld.js',
   'js/spiele/frosch-kopf.js', 'js/spiele/abc-memory.js', 'js/spiele/welches-bild.js', 'js/spiele/welcher-buchstabe.js', 'js/spiele/spuren.js', 'js/spuren.js', 'js/zahlen.js', 'js/spiele/wuerfel.js', 'js/spiele/wuerfel-memory.js', 'js/spiele/wie-viele.js', 'js/spiele/plus-wuerfel.js', 'js/spiele/zahlen-huepfer.js',
-  'js/spiele/folge-huepfer.js', 'js/spiele/raketenstart.js', 'js/spiele/zweier-huepfer.js', 'js/spiele/zehner-huepfer.js',
+  'js/spiele/folge-huepfer.js', 'js/spiele/raketenstart.js', 'js/spiele/zweier-huepfer.js', 'js/spiele/zehner-huepfer.js', 'js/spiele/nachbarzahlen.js',
   'bilder/summi.svg', 'bilder/apfel.svg', 'bilder/teller.svg', 'bilder/korb.svg', 'bilder/packung.svg',
   'bilder/stein.svg', 'bilder/karten.svg', 'bilder/deutsch.svg', 'bilder/mathe.svg',
-  'bilder/hand.svg', 'bilder/punktefeld.svg', 'bilder/axolotl.svg', 'bilder/frosch.svg', 'bilder/buchstaben.svg', 'bilder/zahlen.svg', 'bilder/anlaut-teddy.svg', 'bilder/anlaut-katze.svg', 'bilder/anlaut-mama.svg', 'bilder/anlaut-papa.svg', 'bilder/anlaut-ufo.svg', 'bilder/anlaut-elefant.svg', 'bilder/anlaut-delfin.svg', 'bilder/anlaut-insel.svg', 'bilder/anlaut-ani.svg', 'bilder/anlaut-leo.svg', 'bilder/anlaut-oma.svg', 'bilder/welches-bild.svg', 'bilder/welcher-buchstabe.svg', 'bilder/spuren.svg', 'bilder/wuerfel.svg', 'bilder/plus-wuerfel.svg', 'bilder/rakete.svg', 'bilder/zweier.svg', 'bilder/zehner.svg',
+  'bilder/hand.svg', 'bilder/punktefeld.svg', 'bilder/axolotl.svg', 'bilder/frosch.svg', 'bilder/buchstaben.svg', 'bilder/zahlen.svg', 'bilder/anlaut-teddy.svg', 'bilder/anlaut-katze.svg', 'bilder/anlaut-mama.svg', 'bilder/anlaut-papa.svg', 'bilder/anlaut-ufo.svg', 'bilder/anlaut-elefant.svg', 'bilder/anlaut-delfin.svg', 'bilder/anlaut-insel.svg', 'bilder/anlaut-ani.svg', 'bilder/anlaut-leo.svg', 'bilder/anlaut-oma.svg', 'bilder/welches-bild.svg', 'bilder/welcher-buchstabe.svg', 'bilder/spuren.svg', 'bilder/wuerfel.svg', 'bilder/plus-wuerfel.svg', 'bilder/rakete.svg', 'bilder/zweier.svg', 'bilder/zehner.svg', 'bilder/nachbarn.svg',
   'bilder/icon-192.png', 'bilder/icon-512.png',
 ];
 
