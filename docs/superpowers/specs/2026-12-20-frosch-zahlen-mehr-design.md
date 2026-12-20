@@ -4,7 +4,7 @@
 
 ## Vom Vater entschieden
 - Vier neue Spiele im Zahlen-Bereich.
-- **Keine festen Grenzen:** alle vier richten sich nach der vorhandenen Auswahl 10 / 20.
+- **Keine festen Grenzen:** Zehnerschritte, Nachbarzahlen und Zahlenhaus richten sich nach der vorhandenen Auswahl 10 / 20. Ausnahme: Verliebte Zahlen gehen immer bis 10 (Wunsch vom 2026-12-20).
 - **Zahlenhäuser mit 0** (Haus 7: 0|7, 1|6 … 7|0).
 
 ## Ansätze
@@ -14,7 +14,7 @@
 ## Meine Entscheidungen (korrigierbar)
 - **10er-Hüpfer:** bei 10 → 10 bis 50, bei 20 → 10 bis 100. Steine gemischt, der Reihe nach antippen, „zehn, zwanzig …“.
 - **Nachbarzahlen:** Zahl n von 1 bis (Auswahl − 1); gefragt wird zufällig der Vorgänger oder Nachfolger. Anzeige „▢ 7 8“ bzw. „6 7 ▢“ mit blinkender Lücke. Ansage „Welche Zahl kommt vor sieben?“; richtig → „sechs, sieben, acht“.
-- **Verliebte Zahlen:** bei 10 Partner zur 10 (Zehnerfeld), bei 20 Partner zur 20 (zwei Zehnerfelder). n von 1 bis (Auswahl − 1). Rote Punkte = n, leere Felder; richtig → leere Felder werden blau, Ansage „Drei und sieben sind zusammen zehn.“
+- **Verliebte Zahlen:** immer Partner zur 10 (ein Zehnerfeld), unabhängig von der Auswahl 10 / 20. n von 1 bis 9. Rote Punkte = n, leere Felder; richtig → leere Felder werden blau, Ansage „Drei und sieben sind zusammen zehn.“
 - **Zahlenhaus:** Dach 3 bis Auswahl (bei 20 bis 20). Höchstens 6 Stockwerke pro Haus (bei größeren Dächern zufällige Auswahl, von oben nach unten aufsteigend nach der linken Zahl), damit es aufs Handy passt. In jedem Stock fehlt zufällig links oder rechts eine Zahl. Eine Runde = ein Haus.
 - Je 8 Aufgaben bei Nachbarzahlen und Verliebten Zahlen; nie dieselbe Zahl direkt hintereinander; falsche Antworten nah am Ziel (±3).
 

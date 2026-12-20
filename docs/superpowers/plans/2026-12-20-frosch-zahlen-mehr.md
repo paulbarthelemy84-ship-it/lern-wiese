@@ -22,7 +22,7 @@
 1. Grenzen bei beiden Einstellungen: keine Zahl über `bis` (bzw. 50/100 beim 10er-Hüpfer), keine unter 0 – auch bei den falschen Antworten. Tests in Task 1.
 2. Zahlenhaus mit Dach 3 (4 Stockwerke inkl. 0|3 und 3|0) und Dach 20 (nur 6 Stockwerke) – beide Fälle getestet in Task 1, im Browser in Task 5.
 3. Nachbarzahl 0 („vor eins“) und `bis` („nach neunzehn“ bei 20) kommen vor und werden richtig gesprochen („null“, „zwanzig“).
-4. Verliebte Zahlen bei 20: zwei Zehnerfelder passen nebeneinander/untereinander ohne Scrollen.
+4. Verliebte Zahlen: immer bis 10 (ein Zehnerfeld), auch bei Auswahl 20 (Änderung 2026-12-20).
 5. Verlassen mitten in der Bestätigungs-Ansage → keine weitere Aufgabe erscheint (antwortSpiel-`vorbei`), Ton stoppt.
 
 ---
@@ -38,7 +38,7 @@
   - `zahlWort(n)` zusätzlich für 30, 40 … 100: 'dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig','hundert'.
   - `zehnerFolge(bis)` → bis 10: `[10,20,30,40,50]`; bis 20: `[10,20,…,100]`.
   - `nachbarAufgaben(anzahl, rnd = Math.random, bis = 10)` → `[{ n, richtung: 'vor'|'nach', ziel }]`, n ∈ 1..bis−1, `ziel = n∓1`, nie gleiches n direkt hintereinander.
-  - `verliebtAufgaben(anzahl, rnd = Math.random, bis = 10)` → `[{ n, partner }]`, n ∈ 1..bis−1, `partner = bis − n`, nie gleiches n direkt hintereinander.
+  - `VERLIEBT_BIS = 10`; `verliebtAufgaben(anzahl, rnd = Math.random)` → `[{ n, partner }]`, n ∈ 1..9, `partner = 10 − n`, nie gleiches n direkt hintereinander. Die Auswahl 10/20 gilt hier nicht.
   - `zahlenhaus(dach, rnd = Math.random, maxStock = 6)` → `{ dach, stockwerke: [{ links, rechts, luecke: 'links'|'rechts' }] }`, `links + rechts === dach`, links ∈ 0..dach ohne doppelte, aufsteigend nach `links`, Länge `min(dach+1, maxStock)`.
   - `zahlenhausDach(rnd = Math.random, bis = 10)` → ganze Zahl 3..bis.
 
@@ -46,7 +46,7 @@
   - `zahlWort Zehner`: `zahlWort(30)==='dreißig'`, `zahlWort(100)==='hundert'`.
   - `zehnerFolge`: deepEqual für 10 und 20 wie oben.
   - `nachbarAufgaben`: 2000 mit bis 20 → n in 1..19, ziel === n±1 passend zur Richtung, ziel in 0..20, beide Richtungen kommen vor, n=1/vor und n=19/nach kommen vor, keine direkte Wiederholung; Standard: max ziel ≤ 10.
-  - `verliebtAufgaben`: 1000 mit bis 10 → n+partner===10, n in 1..9; mit bis 20 → Summe 20; keine direkte Wiederholung.
+  - `verliebtAufgaben`: 1000 → n+partner===10, n in 1..9; auch mit einem dritten Argument 20 bleibt die Summe 10; keine direkte Wiederholung.
   - `zahlenhaus(3)`: 4 Stockwerke, links `[0,1,2,3]`, jede Summe 3, luecke ∈ {links,rechts}.
   - `zahlenhaus(20)`: 6 Stockwerke, aufsteigend, keine doppelten, Summen 20.
   - `zahlenhausDach`: 1000 mit bis 10 → alle in 3..10, 3 und 10 kommen vor; mit bis 20 → max 20.
@@ -95,10 +95,10 @@
 - Modify: `js/spiele/alle.js`, `css/app.css`, `sw.js`
 
 **Interfaces:**
-- Consumes: `antwortSpiel`, `froschKopf`, `froschCtx`, `verliebtAufgaben(8, Math.random, ctx.bis)`, `zahlOptionen(partner, { min: 1, max: ctx.bis - 1 })`, `zahlWort`, `sage`.
+- Consumes: `antwortSpiel`, `froschKopf`, `froschCtx`, `VERLIEBT_BIS`, `verliebtAufgaben(8, Math.random)`, `zahlOptionen(partner, { min: 1, max: 9 })`, `zahlWort`, `sage`.
 - Produces: Spiel `{ id: 'verliebte-zahlen', fach: 'zahlen', thema: 'Verliebte Zahlen', titel: 'Verliebte Zahlen', icon: 'bilder/herz.svg' }`.
 
-- [ ] **Step 1:** Kopf: Herz (herz.svg) mit großer Zahl n darauf, darunter `.zehnerfeld` (je Feld 2 Reihen × 5 Kreise; bei 20 zwei Felder untereinander); die ersten n Kreise rot (`.voll`), Rest leer. `aria-label` „n von bis“. Ansage `Welche Zahl ist in ${zahlWort(n)} verliebt?`.
+- [ ] **Step 1:** Kopf: Herz (herz.svg) mit großer Zahl n darauf, darunter ein `.zehnerfeld` (2 Reihen × 5 Kreise); die ersten n Kreise rot (`.voll`), Rest leer. `aria-label` „n von 10“. Ansage `Welche Zahl ist in ${zahlWort(n)} verliebt?`.
 - [ ] **Step 2:** `beimRichtig`: leere Kreise bekommen Klasse `.partner` (blau), `sage(`${zahlWort(n)} und ${zahlWort(partner)} sind zusammen ${zahlWort(bis)}.`)` zurückgeben (erstes Wort großgeschrieben ist egal für die Sprachausgabe).
 - [ ] **Step 3:** herz.svg, alle.js, sw.js, CSS; `node --check`, `npm test` → grün.
 - [ ] **Step 4: Browser:** ganze Runde bei 10 und 20; bei 20 kein Scrollen; Punkte zählen stimmt (n rot, bis−n blau nach Lösung).

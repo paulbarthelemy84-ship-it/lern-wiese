@@ -75,9 +75,12 @@ export function nachbarAufgaben(anzahl, rnd = Math.random, bis = 10) {
   });
 }
 
-/** Verliebte Zahlen: n und partner ergeben zusammen bis (10 oder 20). */
-export function verliebtAufgaben(anzahl, rnd = Math.random, bis = 10) {
-  return ohneWiederholung(anzahl, 1, bis - 1, rnd).map(n => ({ n, partner: bis - n }));
+/** Verliebte Zahlen gehen immer bis 10, unabhängig von der Auswahl 10/20. */
+export const VERLIEBT_BIS = 10;
+
+/** Verliebte Zahlen: n und partner ergeben zusammen 10. */
+export function verliebtAufgaben(anzahl, rnd = Math.random) {
+  return ohneWiederholung(anzahl, 1, VERLIEBT_BIS - 1, rnd).map(n => ({ n, partner: VERLIEBT_BIS - n }));
 }
 
 /** Zahlenhaus mit 0: alle Zerlegungen von dach (höchstens maxStock, zufällig gewählt), aufsteigend nach links. */

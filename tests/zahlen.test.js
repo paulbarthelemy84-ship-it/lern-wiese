@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { zahlWort, zahlOptionen, wieVieleAufgaben, plusAufgaben, WUERFEL_PUNKTE, raketenFolge, zweierFolge, ZWEIER_MIN, zehnerFolge, nachbarAufgaben, verliebtAufgaben, zahlenhaus, zahlenhausDach } from '../js/zahlen.js';
+import { zahlWort, zahlOptionen, wieVieleAufgaben, plusAufgaben, WUERFEL_PUNKTE, raketenFolge, zweierFolge, ZWEIER_MIN, zehnerFolge, nachbarAufgaben, verliebtAufgaben, VERLIEBT_BIS, zahlenhaus, zahlenhausDach } from '../js/zahlen.js';
 
 test('zahlWort: eins bis zehn', () => {
   assert.deepEqual([1, 2, 3, 7, 10].map(zahlWort), ['eins', 'zwei', 'drei', 'sieben', 'zehn']);
@@ -118,16 +118,16 @@ test('nachbarAufgaben: Bereich, Ziel passt zur Richtung, Ränder kommen vor, kei
   assert.ok(vorEins && nachNeunzehn);
   assert.ok(nachbarAufgaben(500).every(x => x.ziel <= 10));
 });
-test('verliebtAufgaben: Partner ergänzt auf bis, keine Wiederholung', () => {
-  for (const bis of [10, 20]) {
-    const a = verliebtAufgaben(1000, Math.random, bis);
-    a.forEach((x, i) => {
-      assert.ok(x.n >= 1 && x.n <= bis - 1);
-      assert.equal(x.n + x.partner, bis);
-      if (i) assert.notEqual(x.n, a[i - 1].n);
-    });
-  }
-  assert.ok(verliebtAufgaben(200).every(x => x.n + x.partner === 10));
+test('verliebtAufgaben: Partner ergänzt immer auf 10, keine Wiederholung', () => {
+  assert.equal(VERLIEBT_BIS, 10);
+  const a = verliebtAufgaben(1000, Math.random);
+  a.forEach((x, i) => {
+    assert.ok(x.n >= 1 && x.n <= 9);
+    assert.equal(x.n + x.partner, 10);
+    if (i) assert.notEqual(x.n, a[i - 1].n);
+  });
+  // auch bei Auswahl „bis 20“ bleibt es bei 10
+  assert.ok(verliebtAufgaben(200, Math.random, 20).every(x => x.n + x.partner === 10));
 });
 test('zahlenhaus(3): alle 4 Stockwerke mit 0, Summen stimmen', () => {
   const h = zahlenhaus(3);

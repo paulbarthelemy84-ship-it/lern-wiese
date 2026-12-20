@@ -1,9 +1,9 @@
-// Zahlen (Frosch): Verliebte Zahlen – welche Zahl ergänzt n auf 10 (Auswahl „10“) bzw. 20 (Auswahl „20“)?
+// Zahlen (Frosch): Verliebte Zahlen – welche Zahl ergänzt n auf 10? Immer bis 10, unabhängig von der Auswahl 10/20.
 // Zehnerfeld als Hilfe: n rote Punkte, die leeren Felder sind der verliebte Partner.
 import { registriere } from './registry.js';
 import { antwortSpiel } from './antwort-spiel.js';
 import { froschKopf, froschCtx } from './frosch-kopf.js';
-import { zahlWort, zahlOptionen, verliebtAufgaben } from '../zahlen.js';
+import { zahlWort, zahlOptionen, verliebtAufgaben, VERLIEBT_BIS } from '../zahlen.js';
 import { sage } from '../ton.js';
 
 const ansage = x => [`Welche Zahl ist in ${zahlWort(x.n)} verliebt?`];
@@ -27,9 +27,9 @@ registriere({
   icon: 'bilder/herz.svg',
   start(container, ctxEltern) {
     const ctx = froschCtx(ctxEltern);
-    const bis = ctx.bis || 10;
+    const bis = VERLIEBT_BIS;
     return antwortSpiel(container, ctx, {
-      aufgaben: () => verliebtAufgaben(8, Math.random, bis),
+      aufgaben: () => verliebtAufgaben(8, Math.random),
       zeigeAufgabe(x, flaeche) {
         const inhalt = `<span class="verliebt"><span class="herz-zahl"><img src="bilder/herz.svg" alt=""><b>${x.n}</b></span>${zehnerfelder(x.n, bis)}</span>`;
         const kopf = froschKopf(ansage(x), inhalt);
